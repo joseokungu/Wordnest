@@ -1,0 +1,66 @@
+/* Mobile first: header on top, content, bottom navigation */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-primary);
+  color: #fff;
+}
+.app-header .logo { font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem; }
+
+.app-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--nav-height);
+  display: flex;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+.app-nav a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  min-height: 44px;
+}
+.app-nav a[aria-current="page"] { color: var(--color-primary); font-weight: 600; }
+
+.app-main {
+  padding: var(--space-2);
+  padding-bottom: calc(var(--nav-height) + var(--space-2));
+  max-width: 1100px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-2) 0; }
+
+/* Desktop: sidebar replaces bottom nav */
+@media (min-width: 1024px) {
+  body { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; }
+  .app-header { grid-column: 1 / -1; }
+  .app-nav {
+    position: static;
+    grid-column: 1; grid-row: 2;
+    flex-direction: column;
+    height: auto;
+    padding: var(--space-2) 0;
+    border-top: 0;
+    border-right: 1px solid var(--color-border);
+  }
+  .app-nav a { flex: none; justify-content: flex-start; padding: var(--space-1) var(--space-3); }
+  .app-main { grid-column: 2; grid-row: 2; padding-bottom: var(--space-2); }
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+}

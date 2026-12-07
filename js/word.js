@@ -1,0 +1,85 @@
+// word.js - logic of word.html: read the word, fetch it, show it
+import { fetchDefinition } from "./api.js";
+import { playWord } from "./audio.js";
+
+const statusEl = document.querySelector("#status");
+const resultEl = document.querySelector("#result");
+
+function getWordFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  return (params.get("word") || "").trim();
+}
+
+function showStatus(message, isError = false) {
+  statusEl.textContent = message;
+  statusEl.classList.toggle("status-error", isError);
+  statusEl.hidden = !message;
+}
+
+function createElement(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text) el.textContent = text; // textContent = safe (no HTML injection)
+  return el;
+}
+
+function renderWord(entry) {
+  resultEl.replaceChildren();
+
+  const header = createElement("div", "word-header");
+  header.append(createElement("h1", "word-title", entry.word));
+  if (entry.phonetic) header.append(createElement("span", "word-phonetic", entry.phonetic));
+
+  const audioBtn = createElement("button", "btn btn-secondary", "Listen");
+  audioBtn.type = "button";
+  audioBtn.setAttribute("aria-label", `Listen to the word ${entry.word}`);
+  audioBtn.addEventListener("click", () => playWord(entry.word, entry.audioUrl));
+  header.append(audioBtn);
+  resultEl.append(header);
+
+  entry.meanings.forEach((meaning) => {
+    const card = createElement("section", "card meaning-card");
+    card.append(createElement("h2", "meaning-pos", meaning.partOfSpeech));
+
+    const list = createElement("ol", "definition-list");
+    meaning.definitions.forEach((d) => {
+      const item = createElement("li");
+      item.append(createElement("p", "", d.definition));
+      if (d.example) item.append(createElement("p", "definition-example", `"${d.example}"`));
+      list.append(item);
+    });
+    card.append(list);
+
+    if (meaning.synonyms.length) {
+      card.append(createElement("p", "synonyms", `Synonyms: ${meaning.synonyms.join(", ")}`));
+    }
+    resultEl.append(card);
+  });
+
+  // TODO (Step 3): add a "Save word" button here
+}
+
+async function init() {
+  const word = getWordFromUrl();
+  if (!word) {
+    showStatus("Type a word in the search bar to begin.");
+    return;
+  }
+
+  showStatus(`Searching for "${word}"...`);
+  try {
+    const entry = await fetchDefinition(word);
+    if (!entry) {
+      showStatus(`We could not find "${word}". Check the spelling and try again.`, true);
+      return;
+    }
+    showStatus("");
+    renderWord(entry);
+    document.title = `${entry.word} – WordNest`;
+  } catch (error) {
+    console.error(error);
+    showStatus("Something went wrong. Check your internet connection and try again.", true);
+  }
+}
+
+init();

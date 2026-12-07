@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word – WordNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/word.css">
+</head>
+<body>
+  <header class="app-header">
+    <span class="logo">WordNest</span>
+    <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Switch light or dark theme">◐</button>
+  </header>
+
+  <nav class="app-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="wordbank.html">Words</a>
+    <a href="flashcards.html">Study</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+
+  <main class="app-main">
+    <form id="search-form" class="search-form" role="search">
+      <label for="word-input" class="visually-hidden">Search a word</label>
+      <input id="word-input" name="word" type="search" placeholder="Search a word..." autocomplete="off">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    <p id="status" role="status" hidden></p>
+    <div id="result"></div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/word.js"></script>
+</body>
+</html>

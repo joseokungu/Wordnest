@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WordNest – Grow your words</title>
+  <meta name="description" content="Learn, save, and review English vocabulary.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="app-header">
+    <span class="logo">WordNest</span>
+    <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Switch light or dark theme">◐</button>
+  </header>
+
+  <nav class="app-nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="wordbank.html">Words</a>
+    <a href="flashcards.html">Study</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+
+  <main class="app-main">
+    <form id="search-form" class="search-form" role="search">
+      <label for="word-input" class="visually-hidden">Search a word</label>
+      <input id="word-input" name="word" type="search" placeholder="Search a word..." autocomplete="off">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    <h1>Grow your words</h1>
+
+    <section class="stats-grid" aria-label="Your stats">
+      <article class="card stat-card"><div class="stat-value" id="stat-streak">0</div><div class="stat-label">Day streak</div></article>
+      <article class="card stat-card"><div class="stat-value" id="stat-due">0</div><div class="stat-label">Due today</div></article>
+      <article class="card stat-card"><div class="stat-value" id="stat-saved">0</div><div class="stat-label">Words saved</div></article>
+      <article class="card stat-card"><div class="stat-value" id="stat-mastered">0</div><div class="stat-label">Mastered</div></article>
+    </section>
+
+    <section class="card" aria-labelledby="daily-title">
+      <h2 id="daily-title">Word of the day</h2>
+      <p>Your daily word will appear here.</p>
+    </section>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="quiz.html">Start daily review</a>
+      <a class="btn btn-secondary" href="flashcards.html">Flashcards</a>
+      <a class="btn btn-secondary" href="quiz.html">Quiz</a>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
