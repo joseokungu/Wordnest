@@ -1,0 +1,13 @@
+.word-list { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+.word-card-title { text-transform: capitalize; margin-bottom: 0; }
+.note-label { display: block; font-size: 0.875rem; color: var(--color-muted); margin-top: var(--space-1); }
+.note-input {
+  display: block; width: 100%; margin-top: 4px; padding: var(--space-1);
+  font: inherit; color: var(--color-text); background: var(--color-bg);
+  border: 1px solid var(--color-border); border-radius: 8px; resize: vertical;
+}
+.btn-danger { background: transparent; color: var(--color-error); border: 2px solid var(--color-error); }
+.btn-danger:hover { background: var(--color-error); color: #fff; }
+.word-count { color: var(--color-muted); font-size: 0.875rem; }
+
+@media (min-width: 700px) { .word-list { grid-template-columns: repeat(2, 1fr); } }

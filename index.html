@@ -29,7 +29,8 @@
   <main class="app-main">
     <form id="search-form" class="search-form" role="search">
       <label for="word-input" class="visually-hidden">Search a word</label>
-      <input id="word-input" name="word" type="search" placeholder="Search a word..." autocomplete="off">
+      <input id="word-input" name="word" type="search" placeholder="Search a word..." autocomplete="off" list="suggestions">
+      <datalist id="suggestions"></datalist>
       <button class="btn btn-primary" type="submit">Search</button>
     </form>
 

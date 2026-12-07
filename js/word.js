@@ -1,6 +1,7 @@
 // word.js - logic of word.html: read the word, fetch it, show it
-import { fetchDefinition } from "./api.js";
+import { fetchDefinition, fetchSimilarSpelling } from "./api.js";
 import { playWord } from "./audio.js";
+import { addWord, isSaved } from "./storage.js";
 
 const statusEl = document.querySelector("#status");
 const resultEl = document.querySelector("#result");
@@ -35,6 +36,22 @@ function renderWord(entry) {
   audioBtn.setAttribute("aria-label", `Listen to the word ${entry.word}`);
   audioBtn.addEventListener("click", () => playWord(entry.word, entry.audioUrl));
   header.append(audioBtn);
+  const saveBtn = createElement("button", "btn btn-primary", "Save word");
+  saveBtn.type = "button";
+  if (isSaved(entry.word)) {
+    saveBtn.textContent = "Saved ✓";
+    saveBtn.disabled = true;
+  }
+  saveBtn.addEventListener("click", () => {
+    const result = addWord(entry);
+    if (result.added) {
+      saveBtn.textContent = "Saved ✓";
+      saveBtn.disabled = true;
+    } else {
+      showStatus("Could not save this word. Your browser storage may be full.", true);
+    }
+  });
+  header.append(saveBtn);
   resultEl.append(header);
 
   entry.meanings.forEach((meaning) => {
@@ -56,7 +73,26 @@ function renderWord(entry) {
     resultEl.append(card);
   });
 
-  // TODO (Step 3): add a "Save word" button here
+}
+
+async function showDidYouMean(word) {
+  try {
+    const suggestions = (await fetchSimilarSpelling(word)).filter((s) => s.toLowerCase() !== word.toLowerCase());
+    if (!suggestions.length) return;
+
+    const box = createElement("section", "card");
+    box.append(createElement("h2", "", "Did you mean:"));
+    const list = createElement("div", "actions");
+    suggestions.forEach((s) => {
+      const link = createElement("a", "btn btn-secondary", s);
+      link.href = `word.html?word=${encodeURIComponent(s)}`;
+      list.append(link);
+    });
+    box.append(list);
+    resultEl.replaceChildren(box);
+  } catch (error) {
+    console.warn("No suggestions available:", error);
+  }
 }
 
 async function init() {
@@ -71,6 +107,7 @@ async function init() {
     const entry = await fetchDefinition(word);
     if (!entry) {
       showStatus(`We could not find "${word}". Check the spelling and try again.`, true);
+      showDidYouMean(word);
       return;
     }
     showStatus("");

@@ -1,4 +1,6 @@
-// WordNest entry point (Step 1: theme toggle + search form wiring)
+// WordNest entry point: theme toggle, search form, home stats
+import { getWords } from "./storage.js";
+import { initAutocomplete } from "./search.js";
 
 const SETTINGS_KEY = "wordnest_settings";
 
@@ -41,14 +43,21 @@ function initSearchForm() {
     event.preventDefault();
     const word = form.elements["word"].value.trim();
     if (!word) return;
-<<<<<<< HEAD
     window.location.href = `word.html?word=${encodeURIComponent(word)}`;
-=======
-    // TODO (Step 2): call fetchDefinition(word) from api.js
-    console.log("Search for:", word);
->>>>>>> 890e2481b9f3a17f02714685bef7b53934f50fc5
   });
+}
+
+function initHomeStats() {
+  const saved = document.querySelector("#stat-saved");
+  if (!saved) return; // not on the home page
+  const words = getWords();
+  const today = new Date().toISOString().slice(0, 10);
+  saved.textContent = words.length;
+  document.querySelector("#stat-mastered").textContent = words.filter((w) => w.status === "mastered").length;
+  document.querySelector("#stat-due").textContent = words.filter((w) => w.nextReview <= today).length;
 }
 
 initThemeToggle();
 initSearchForm();
+initAutocomplete();
+initHomeStats();

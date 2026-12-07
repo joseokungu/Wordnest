@@ -23,7 +23,14 @@ const DICTIONARY_URL = "https://api.dictionaryapi.dev/api/v2/entries/en/";
  * Network errors (no internet) are handled in word.js with try/catch.
  */
 export async function fetchDefinition(word) {
-  throw new Error("fetchDefinition is not written yet");
+  const url = DICTIONARY_URL + encodeURIComponent(word.toLowerCase());
+  const response = await fetch(url);
+
+  if (response.status === 404) return null; // word not found
+  if (!response.ok) throw new Error("Server error: " + response.status);
+
+  const data = await response.json(); // the API returns an array
+  return normalizeEntry(data[0]);
 }
 
 /**
@@ -46,4 +53,40 @@ export function normalizeEntry(entry) {
       synonyms: (meaning.synonyms || []).slice(0, 3),
     })),
   };
+}
+
+// ---------------------------------------------------------------
+// Datamuse API (Step 4) - docs: https://www.datamuse.com/api/
+// Autocomplete example: https://api.datamuse.com/sug?s=resil&max=6
+// It returns an array like: [{ "word": "resilient", "score": 3021 }, ...]
+// ---------------------------------------------------------------
+const DATAMUSE_URL = "https://api.datamuse.com";
+
+/**
+ * YOUR JOB: write this function.
+ *
+ * Goal: given the beginning of a word (prefix), return an array of
+ *       suggested words as plain strings, e.g. ["resilient", "resilience"].
+ *
+ * Hints:
+ *  - URL: `${DATAMUSE_URL}/sug?s=${encodeURIComponent(prefix)}&max=6`
+ *  - Same pattern as fetchDefinition: fetch -> check response.ok -> json
+ *  - If !response.ok, throw an Error
+ *  - The JSON is an array of objects. You only need the `word` of each one.
+ *    Use .map() to turn [{word, score}, ...] into [word, ...]
+ */
+export async function fetchSuggestions(prefix) {
+  // Temporary line so the site keeps working. Replace it with your code.
+  return [];
+}
+
+/**
+ * Given: "Did you mean...?" suggestions for a misspelled word.
+ * sp= means "spelled like". Example: sp=resilent -> resilient
+ */
+export async function fetchSimilarSpelling(word) {
+  const response = await fetch(`${DATAMUSE_URL}/words?sp=${encodeURIComponent(word)}&max=5`);
+  if (!response.ok) throw new Error("Server error: " + response.status);
+  const data = await response.json();
+  return data.map((item) => item.word);
 }

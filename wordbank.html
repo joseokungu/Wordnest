@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Words – WordNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/word.css">
+  <link rel="stylesheet" href="css/wordbank.css">
+</head>
+<body>
+  <header class="app-header">
+    <span class="logo">WordNest</span>
+    <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Switch light or dark theme">◐</button>
+  </header>
+
+  <nav class="app-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="wordbank.html" aria-current="page">Words</a>
+    <a href="flashcards.html">Study</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+
+  <main class="app-main">
+    <h1>My words</h1>
+    <label for="filter-input" class="visually-hidden">Filter your words</label>
+    <form class="search-form" onsubmit="return false">
+      <input id="filter-input" type="search" placeholder="Filter your words..." autocomplete="off">
+    </form>
+    <p id="word-count" class="word-count"></p>
+
+    <p id="empty-message" class="card" hidden>
+      Your word bank is empty. <a href="index.html">Search a word</a> and tap “Save word”.
+    </p>
+    <div id="word-list" class="word-list"></div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/wordbank.js"></script>
+</body>
+</html>
