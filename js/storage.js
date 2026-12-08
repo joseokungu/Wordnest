@@ -64,3 +64,24 @@ export function updateWord(id, changes) {
 export function removeWord(id) {
   saveWords(getWords().filter((w) => w.id !== id));
 }
+
+// ---- Custom categories (Step 5) ----
+const CATEGORIES_KEY = "wordnest_categories";
+
+export function getCustomCategories() {
+  try {
+    return JSON.parse(localStorage.getItem(CATEGORIES_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+export function addCustomCategory(name) {
+  const list = getCustomCategories();
+  list.push(name);
+  try {
+    localStorage.setItem(CATEGORIES_KEY, JSON.stringify(list));
+  } catch (error) {
+    console.error("Could not save category:", error);
+  }
+}

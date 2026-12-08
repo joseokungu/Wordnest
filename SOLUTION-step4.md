@@ -1,4 +1,4 @@
-# Solution (open ONLY after you tried)
+# Step 4 solution (open ONLY after you tried)
 
 ```js
 export async function fetchSuggestions(prefix) {

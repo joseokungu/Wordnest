@@ -11,3 +11,15 @@
 .word-count { color: var(--color-muted); font-size: 0.875rem; }
 
 @media (min-width: 700px) { .word-list { grid-template-columns: repeat(2, 1fr); } }
+
+.filter-bar { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0; }
+.filter-bar label { display: flex; flex-direction: column; font-size: 0.875rem; color: var(--color-muted); gap: 4px; }
+.select {
+  min-height: 44px; padding: 0 var(--space-1);
+  font: inherit; color: var(--color-text); background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: 8px;
+}
+.card-meta { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
+.new-category { margin-bottom: var(--space-1); }
+#category-message { min-height: 1.5rem; color: var(--color-success); font-size: 0.875rem; }
+#category-message.status-error { color: var(--color-error); }

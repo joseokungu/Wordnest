@@ -29,10 +29,38 @@
 
   <main class="app-main">
     <h1>My words</h1>
-    <label for="filter-input" class="visually-hidden">Filter your words</label>
     <form class="search-form" onsubmit="return false">
+      <label for="filter-input" class="visually-hidden">Filter your words</label>
       <input id="filter-input" type="search" placeholder="Filter your words..." autocomplete="off">
     </form>
+
+    <div class="filter-bar">
+      <label>Category
+        <select id="category-filter" class="select"></select>
+      </label>
+      <label>Status
+        <select id="status-filter" class="select">
+          <option value="all">All</option>
+          <option value="new">New</option>
+          <option value="learning">Learning</option>
+          <option value="mastered">Mastered</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort-select" class="select">
+          <option value="newest">Newest</option>
+          <option value="az">A to Z</option>
+          <option value="hardest">Hardest first</option>
+        </select>
+      </label>
+    </div>
+
+    <form id="new-category-form" class="search-form new-category">
+      <label for="new-category-input" class="visually-hidden">New category name</label>
+      <input id="new-category-input" type="text" maxlength="24" placeholder="New category (e.g. Health)" autocomplete="off">
+      <button class="btn btn-secondary" type="submit">Add category</button>
+    </form>
+    <p id="category-message" role="status"></p>
     <p id="word-count" class="word-count"></p>
 
     <p id="empty-message" class="card" hidden>

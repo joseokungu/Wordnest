@@ -1,11 +1,27 @@
-// wordbank.js - show saved words, filter, edit note, delete
+// wordbank.js - show saved words with categories, filters and sorting
 import { getWords, updateWord, removeWord } from "./storage.js";
 import { playWord } from "./audio.js";
+import { loadCategories, createCategory } from "./categories.js";
+import { filterWords, sortWords } from "./filters.js";
 
 const listEl = document.querySelector("#word-list");
 const emptyEl = document.querySelector("#empty-message");
-const filterEl = document.querySelector("#filter-input");
 const countEl = document.querySelector("#word-count");
+const filterEl = document.querySelector("#filter-input");
+const categoryFilterEl = document.querySelector("#category-filter");
+const statusFilterEl = document.querySelector("#status-filter");
+const sortEl = document.querySelector("#sort-select");
+const newCategoryForm = document.querySelector("#new-category-form");
+const newCategoryInput = document.querySelector("#new-category-input");
+const categoryMessageEl = document.querySelector("#category-message");
+
+const STATUSES = [
+  { value: "new", label: "New" },
+  { value: "learning", label: "Learning" },
+  { value: "mastered", label: "Mastered" },
+];
+
+let categories = [];
 
 function createElement(tag, className, text) {
   const el = document.createElement(tag);
@@ -14,16 +30,66 @@ function createElement(tag, className, text) {
   return el;
 }
 
+function createSelect(options, selectedValue, label) {
+  const select = createElement("select", "select");
+  select.setAttribute("aria-label", label);
+  options.forEach(({ value, text }) => {
+    const option = createElement("option", "", text);
+    option.value = value;
+    option.selected = value === selectedValue;
+    select.append(option);
+  });
+  return select;
+}
+
+function fillCategoryFilter() {
+  const current = categoryFilterEl.value || "all";
+  categoryFilterEl.replaceChildren();
+  const all = createElement("option", "", "All categories");
+  all.value = "all";
+  categoryFilterEl.append(all);
+  categories.forEach((c) => {
+    const option = createElement("option", "", c.name);
+    option.value = c.name;
+    categoryFilterEl.append(option);
+  });
+  categoryFilterEl.value = categories.some((c) => c.name === current) ? current : "all";
+}
+
 function createWordCard(item) {
   const card = createElement("article", "card word-card");
 
-  const title = createElement("h2", "word-card-title", item.word);
-  card.append(title);
+  card.append(createElement("h2", "word-card-title", item.word));
   if (item.phonetic) card.append(createElement("span", "word-phonetic", item.phonetic));
   if (item.partOfSpeech) card.append(createElement("p", "meaning-pos", item.partOfSpeech));
   card.append(createElement("p", "", item.definition));
   if (item.example) card.append(createElement("p", "definition-example", `"${item.example}"`));
 
+  // category + status
+  const meta = createElement("div", "card-meta");
+  const categorySelect = createSelect(
+    categories.map((c) => ({ value: c.name, text: c.name })),
+    item.category,
+    `Category of ${item.word}`
+  );
+  categorySelect.addEventListener("change", () => {
+    updateWord(item.id, { category: categorySelect.value });
+    render();
+  });
+
+  const statusSelect = createSelect(
+    STATUSES.map((s) => ({ value: s.value, text: s.label })),
+    item.status,
+    `Status of ${item.word}`
+  );
+  statusSelect.addEventListener("change", () => {
+    updateWord(item.id, { status: statusSelect.value });
+    render();
+  });
+  meta.append(categorySelect, statusSelect);
+  card.append(meta);
+
+  // note
   const noteLabel = createElement("label", "note-label", "My note (translation, memory trick...)");
   const noteInput = createElement("textarea", "note-input");
   noteInput.rows = 2;
@@ -32,6 +98,7 @@ function createWordCard(item) {
   noteLabel.append(noteInput);
   card.append(noteLabel);
 
+  // actions
   const actions = createElement("div", "actions");
   const listenBtn = createElement("button", "btn btn-secondary", "Listen");
   listenBtn.type = "button";
@@ -52,16 +119,43 @@ function createWordCard(item) {
 }
 
 function render() {
-  const query = filterEl.value.trim().toLowerCase();
   const all = getWords();
-  const words = all
-    .filter((w) => w.word.toLowerCase().includes(query))
-    .sort((a, b) => b.dateAdded.localeCompare(a.dateAdded) || b.id.localeCompare(a.id));
+  const filtered = filterWords(all, {
+    query: filterEl.value,
+    category: categoryFilterEl.value,
+    status: statusFilterEl.value,
+  });
+  const words = sortWords(filtered, sortEl.value);
 
   listEl.replaceChildren(...words.map(createWordCard));
   countEl.textContent = `${words.length} of ${all.length} words`;
   emptyEl.hidden = all.length > 0;
 }
 
-filterEl.addEventListener("input", render);
-render();
+function handleNewCategory(event) {
+  event.preventDefault();
+  const result = createCategory(newCategoryInput.value, categories);
+  categoryMessageEl.textContent = result.ok ? `Category "${result.name}" added.` : result.message;
+  categoryMessageEl.classList.toggle("status-error", !result.ok);
+  if (!result.ok) return;
+
+  newCategoryInput.value = "";
+  loadCategories().then((list) => {
+    categories = list;
+    fillCategoryFilter();
+    render();
+  });
+}
+
+async function init() {
+  categories = await loadCategories();
+  fillCategoryFilter();
+
+  [filterEl, categoryFilterEl, statusFilterEl, sortEl].forEach((el) => {
+    el.addEventListener("input", render);
+  });
+  newCategoryForm.addEventListener("submit", handleNewCategory);
+  render();
+}
+
+init();

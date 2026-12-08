@@ -1,0 +1,8 @@
+[
+  { "id": "general",   "name": "General",    "color": "#3B4BA0" },
+  { "id": "daily",     "name": "Daily Life", "color": "#2BB673" },
+  { "id": "work",      "name": "Work",       "color": "#F5A623" },
+  { "id": "school",    "name": "School",     "color": "#7C5CE0" },
+  { "id": "travel",    "name": "Travel",     "color": "#1B9AAA" },
+  { "id": "emotions",  "name": "Emotions",   "color": "#E5484D" }
+]
