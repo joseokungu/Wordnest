@@ -90,9 +90,9 @@ const STATS_KEY = "wordnest_stats";
 export function getStats() {
   try {
     const stats = JSON.parse(localStorage.getItem(STATS_KEY)) || {};
-    return { quizHistory: [], ...stats };
+    return { quizHistory: [], dailyCounts: {}, ...stats };
   } catch {
-    return { quizHistory: [] };
+    return { quizHistory: [], dailyCounts: {} };
   }
 }
 
@@ -114,5 +114,18 @@ export function getSettings() {
     return { theme: "light", dailyGoal: 10, ...saved };
   } catch {
     return { theme: "light", dailyGoal: 10 };
+  }
+}
+
+// ---- Study activity (Step 9): how many cards/questions were answered each day ----
+// dailyCounts = { "2026-12-08": 12, "2026-12-09": 5, ... }  (used for the streak and the chart)
+export function recordActivity(count = 1) {
+  const stats = getStats();
+  const today = todayISO();
+  stats.dailyCounts[today] = (stats.dailyCounts[today] || 0) + count;
+  try {
+    localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+  } catch (error) {
+    console.error("Could not save activity:", error);
   }
 }

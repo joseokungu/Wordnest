@@ -1,0 +1,13 @@
+[
+  { "id": "first-word",     "icon": "🌱", "name": "First word",       "description": "Save your first word.",             "metric": "saved",          "target": 1 },
+  { "id": "ten-words",      "icon": "📚", "name": "Ten words",        "description": "Save 10 words.",                    "metric": "saved",          "target": 10 },
+  { "id": "fifty-words",    "icon": "🏛️", "name": "Word collector",   "description": "Save 50 words.",                    "metric": "saved",          "target": 50 },
+  { "id": "first-quiz",     "icon": "📝", "name": "First quiz",       "description": "Finish a quiz.",                    "metric": "quizzes",        "target": 1 },
+  { "id": "perfect-quiz",   "icon": "🎯", "name": "Perfect score",    "description": "Get every answer right in a quiz of 5 or more questions.", "metric": "perfectQuizzes", "target": 1 },
+  { "id": "reviews-100",    "icon": "💪", "name": "100 answers",      "description": "Answer 100 cards or questions.",    "metric": "totalReviews",   "target": 100 },
+  { "id": "first-mastered", "icon": "⭐", "name": "First mastered",   "description": "Master a word (level 5).",          "metric": "mastered",       "target": 1 },
+  { "id": "ten-mastered",   "icon": "🏆", "name": "Ten mastered",     "description": "Master 10 words.",                  "metric": "mastered",       "target": 10 },
+  { "id": "streak-3",       "icon": "🔥", "name": "3-day streak",     "description": "Study 3 days in a row.",            "metric": "bestStreak",     "target": 3 },
+  { "id": "streak-7",       "icon": "🚀", "name": "7-day streak",     "description": "Study 7 days in a row.",            "metric": "bestStreak",     "target": 7 },
+  { "id": "streak-30",      "icon": "👑", "name": "30-day streak",    "description": "Study 30 days in a row.",           "metric": "bestStreak",     "target": 30 }
+]

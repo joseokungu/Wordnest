@@ -1,5 +1,5 @@
 // quiz.js - quiz screens and scoring
-import { getWords, updateWord, addQuizResult, getSettings } from "./storage.js";
+import { getWords, updateWord, addQuizResult, getSettings, recordActivity } from "./storage.js";
 import { loadCategories } from "./categories.js";
 import { filterWords } from "./filters.js";
 import { buildQuestions, QUESTION_TYPES } from "./questions.js";
@@ -221,6 +221,7 @@ function submitAnswer(given) {
   const isTyping = q.type === QUESTION_TYPES.FILL_BLANK;
   const correct = isTyping ? normalize(given) === normalize(q.answer) : given === q.answer;
 
+  recordActivity();
   if (correct) score += 1;
   else wrong.push({ question: q, given: given.trim() });
 

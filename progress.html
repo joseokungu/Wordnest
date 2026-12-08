@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress – WordNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/word.css">
+  <link rel="stylesheet" href="css/progress.css">
+</head>
+<body>
+  <header class="app-header">
+    <span class="logo">WordNest</span>
+    <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Switch light or dark theme">◐</button>
+  </header>
+
+  <nav class="app-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="wordbank.html">Words</a>
+    <a href="flashcards.html">Study</a>
+    <a href="progress.html" aria-current="page">Progress</a>
+  </nav>
+
+  <main class="app-main">
+    <h1>Your progress</h1>
+
+    <section class="progress-stats" aria-label="Your numbers">
+      <article class="card stat-card"><div class="stat-value" id="stat-current-streak">0</div><div class="stat-label">Day streak</div></article>
+      <article class="card stat-card"><div class="stat-value" id="stat-best-streak">0</div><div class="stat-label">Best streak</div></article>
+      <article class="card stat-card"><div class="stat-value" id="stat-saved">0</div><div class="stat-label">Words saved</div></article>
+      <article class="card stat-card"><div class="stat-value" id="stat-mastered">0</div><div class="stat-label">Mastered</div></article>
+      <article class="card stat-card"><div class="stat-value" id="stat-accuracy">–</div><div class="stat-label">Quiz accuracy</div></article>
+    </section>
+
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <h2 id="chart-title">Last 7 days</h2>
+      <p id="chart-summary" role="status"></p>
+      <ol id="chart" class="bar-chart" aria-label="Cards and questions answered per day"></ol>
+    </section>
+
+    <section aria-labelledby="badges-title">
+      <h2 id="badges-title">Badges</h2>
+      <p id="badge-count" class="word-phonetic"></p>
+      <ul id="badge-list" class="badge-list"></ul>
+    </section>
+
+    <section aria-labelledby="history-title">
+      <h2 id="history-title">Recent quizzes</h2>
+      <p id="history-empty">No quiz yet. <a href="quiz.html">Take your first quiz</a>.</p>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/progress.js"></script>
+</body>
+</html>

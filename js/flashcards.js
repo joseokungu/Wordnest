@@ -1,5 +1,5 @@
 // flashcards.js - study mode with flip cards
-import { getWords, updateWord } from "./storage.js";
+import { getWords, updateWord, recordActivity } from "./storage.js";
 import { loadCategories } from "./categories.js";
 import { filterWords } from "./filters.js";
 import { shuffle } from "./utils.js";
@@ -119,6 +119,7 @@ function showCard() {
 function answer(knew) {
   const item = deck[index];
   (knew ? known : missed).push(item);
+  recordActivity();
   if (item.status === "new") updateWord(item.id, { status: "learning" });
 
   index += 1;
