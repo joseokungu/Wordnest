@@ -23,3 +23,5 @@
 .new-category { margin-bottom: var(--space-1); }
 #category-message { min-height: 1.5rem; color: var(--color-success); font-size: 0.875rem; }
 #category-message.status-error { color: var(--color-error); }
+
+.review-info { color: var(--color-muted); font-size: 0.875rem; margin-top: var(--space-1); }

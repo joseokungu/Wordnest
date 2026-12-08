@@ -3,6 +3,7 @@ import { getWords, updateWord, removeWord } from "./storage.js";
 import { playWord } from "./audio.js";
 import { loadCategories, createCategory } from "./categories.js";
 import { filterWords, sortWords } from "./filters.js";
+import { describeNextReview, MAX_LEVEL } from "./srs.js";
 
 const listEl = document.querySelector("#word-list");
 const emptyEl = document.querySelector("#empty-message");
@@ -64,6 +65,10 @@ function createWordCard(item) {
   if (item.partOfSpeech) card.append(createElement("p", "meaning-pos", item.partOfSpeech));
   card.append(createElement("p", "", item.definition));
   if (item.example) card.append(createElement("p", "definition-example", `"${item.example}"`));
+
+  card.append(
+    createElement("p", "review-info", `Level ${item.level || 0}/${MAX_LEVEL} · Next review: ${describeNextReview(item.nextReview)}`)
+  );
 
   // category + status
   const meta = createElement("div", "card-meta");

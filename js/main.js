@@ -1,5 +1,6 @@
 // WordNest entry point: theme toggle, search form, home stats
-import { getWords } from "./storage.js";
+import { getWords, getSettings } from "./storage.js";
+import { getDueWords } from "./srs.js";
 import { initAutocomplete } from "./search.js";
 
 const SETTINGS_KEY = "wordnest_settings";
@@ -51,10 +52,17 @@ function initHomeStats() {
   const saved = document.querySelector("#stat-saved");
   if (!saved) return; // not on the home page
   const words = getWords();
-  const today = new Date().toISOString().slice(0, 10);
+  const due = getDueWords(words);
+
   saved.textContent = words.length;
   document.querySelector("#stat-mastered").textContent = words.filter((w) => w.status === "mastered").length;
-  document.querySelector("#stat-due").textContent = words.filter((w) => w.nextReview <= today).length;
+  document.querySelector("#stat-due").textContent = due.length;
+
+  const reviewBtn = document.querySelector("#daily-review-btn");
+  if (reviewBtn) {
+    const count = Math.min(due.length, getSettings().dailyGoal);
+    reviewBtn.textContent = count ? `Start daily review (${count})` : "Daily review: all done";
+  }
 }
 
 initThemeToggle();

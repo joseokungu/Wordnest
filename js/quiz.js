@@ -1,8 +1,9 @@
 // quiz.js - quiz screens and scoring
-import { getWords, updateWord, addQuizResult } from "./storage.js";
+import { getWords, updateWord, addQuizResult, getSettings } from "./storage.js";
 import { loadCategories } from "./categories.js";
 import { filterWords } from "./filters.js";
 import { buildQuestions, QUESTION_TYPES } from "./questions.js";
+import { getDueWords, gradeWord, describeNextReview } from "./srs.js";
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -33,6 +34,9 @@ const wrongListEl = $("#wrong-list");
 const wrongTitleEl = $("#wrong-title");
 const retryBtn = $("#retry-btn");
 const newQuizBtn = $("#new-quiz-btn");
+const dailyDoneEl = $("#daily-done");
+const quizTitleEl = $("#quiz-title");
+const summaryTitleEl = $("#summary-title");
 
 let questions = [];
 let index = 0;
@@ -40,6 +44,8 @@ let score = 0;
 let wrong = [];
 let answered = false;
 let lastTypes = [];
+let dailyMode = false; // true when the page is opened with ?mode=daily
+let srsActive = false; // true only for the first pass of a daily review
 
 // ---------- helpers ----------
 function normalize(text) {
@@ -54,6 +60,7 @@ function showOnly(section) {
   setupEl.hidden = section !== "setup";
   quizEl.hidden = section !== "quiz";
   summaryEl.hidden = section !== "summary";
+  dailyDoneEl.hidden = section !== "done";
 }
 
 function showSetupMessage(message) {
@@ -71,7 +78,34 @@ function updateDeckInfo() {
   startBtn.disabled = available === 0;
 }
 
+async function startDaily() {
+  dailyMode = true;
+  setupEl.hidden = true; // no setup screen in daily review
+  quizTitleEl.textContent = "Daily review";
+
+  const allWords = getWords();
+  const due = getDueWords(allWords).slice(0, getSettings().dailyGoal);
+  if (!due.length) {
+    showOnly("done");
+    return;
+  }
+
+  lastTypes = Object.values(QUESTION_TYPES);
+  try {
+    const built = await buildQuestions(allWords, due, { count: due.length, types: lastTypes });
+    if (!built.length) showOnly("done");
+    else beginQuiz(built, true);
+  } catch (error) {
+    console.error(error);
+    showOnly("done");
+  }
+}
+
 async function initSetup() {
+  if (new URLSearchParams(window.location.search).get("mode") === "daily") {
+    startDaily();
+    return;
+  }
   const categories = await loadCategories();
   const all = document.createElement("option");
   all.value = "all";
@@ -124,7 +158,8 @@ async function handleStart() {
 }
 
 // ---------- quiz ----------
-function beginQuiz(built) {
+function beginQuiz(built, srs = false) {
+  srsActive = srs;
   questions = built;
   index = 0;
   score = 0;
@@ -216,10 +251,17 @@ function submitAnswer(given) {
     ? `Correct! ${q.word}: ${q.definition}`
     : `Not quite. The answer is "${q.answer}". ${q.word}: ${q.definition}`;
 
-  // a studied word is no longer "new"
   const saved = getWords().find((w) => w.id === q.wordId);
-  if (saved && saved.status === "new") updateWord(saved.id, { status: "learning" });
-  if (saved && !correct && saved.status === "mastered") updateWord(saved.id, { status: "learning" });
+  if (saved && srsActive) {
+    // daily review: spaced repetition decides the next review date
+    const changes = gradeWord(saved, correct);
+    updateWord(saved.id, changes);
+    feedbackEl.textContent += ` Next review: ${describeNextReview(changes.nextReview)}.`;
+  } else if (saved) {
+    // free quiz: a studied word is no longer "new"
+    if (saved.status === "new") updateWord(saved.id, { status: "learning" });
+    if (!correct && saved.status === "mastered") updateWord(saved.id, { status: "learning" });
+  }
 
   nextBtn.textContent = index === questions.length - 1 ? "See results" : "Next question";
   nextBtn.hidden = false;
@@ -235,6 +277,7 @@ function nextQuestion() {
 // ---------- summary ----------
 function showSummary() {
   const total = questions.length;
+  summaryTitleEl.textContent = dailyMode ? "Daily review complete" : "Quiz complete";
   addQuizResult({ score, total });
 
   scoreEl.textContent = `${score} / ${total}`;
@@ -267,7 +310,7 @@ async function retryMissed() {
   retryBtn.disabled = true;
   try {
     const built = await buildQuestions(allWords, deck, { count: deck.length, types: lastTypes });
-    if (built.length) beginQuiz(built);
+    if (built.length) beginQuiz(built, false); // no second grading on retry
   } finally {
     retryBtn.disabled = false;
   }
@@ -282,6 +325,10 @@ typeForm.addEventListener("submit", (event) => {
 nextBtn.addEventListener("click", nextQuestion);
 retryBtn.addEventListener("click", retryMissed);
 newQuizBtn.addEventListener("click", () => {
+  if (dailyMode) {
+    window.location.href = "quiz.html"; // free quiz page
+    return;
+  }
   showOnly("setup");
   updateDeckInfo();
 });

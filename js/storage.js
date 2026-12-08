@@ -1,9 +1,7 @@
 // storage.js - everything that reads/writes localStorage
-const WORDS_KEY = "wordnest_words";
+import { todayISO } from "./utils.js";
 
-function todayISO() {
-  return new Date().toISOString().slice(0, 10); // "2026-12-05"
-}
+const WORDS_KEY = "wordnest_words";
 
 export function getWords() {
   try {
@@ -106,5 +104,15 @@ export function addQuizResult({ score, total }) {
     localStorage.setItem(STATS_KEY, JSON.stringify(stats));
   } catch (error) {
     console.error("Could not save quiz result:", error);
+  }
+}
+
+// ---- Settings (Step 8: daily goal) ----
+export function getSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("wordnest_settings")) || {};
+    return { theme: "light", dailyGoal: 10, ...saved };
+  } catch {
+    return { theme: "light", dailyGoal: 10 };
   }
 }

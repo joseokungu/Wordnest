@@ -33,7 +33,17 @@
       <a href="flashcards.html">Flashcards</a>
       <a href="quiz.html" aria-current="page">Quiz</a>
     </nav>
-    <h1>Quiz</h1>
+    <h1 id="quiz-title">Quiz</h1>
+
+    <!-- 0. Daily review: nothing due -->
+    <section id="daily-done" class="card" hidden aria-labelledby="done-title">
+      <h2 id="done-title">You are all caught up!</h2>
+      <p>No words are due for review today. Come back tomorrow, or practice now.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="quiz.html">Free quiz</a>
+        <a class="btn btn-secondary" href="flashcards.html">Flashcards</a>
+      </div>
+    </section>
 
     <!-- 1. Setup -->
     <section id="setup" class="card quiz-setup" aria-labelledby="setup-title">
