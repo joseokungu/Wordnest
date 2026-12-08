@@ -90,3 +90,17 @@ export async function fetchSimilarSpelling(word) {
   const data = await response.json();
   return data.map((item) => item.word);
 }
+
+/**
+ * Words that start with the same two letters (Step 7: quiz distractors).
+ * Example: "resilient" -> re* -> ["read", "real", "reason", ...]
+ * We do NOT use Datamuse "means like" (ml=) here, because synonyms
+ * could also be correct answers and confuse the learner.
+ */
+export async function fetchLookalikes(word) {
+  const prefix = word.slice(0, 2).toLowerCase();
+  const response = await fetch(`${DATAMUSE_URL}/words?sp=${encodeURIComponent(prefix)}*&max=20`);
+  if (!response.ok) throw new Error("Server error: " + response.status);
+  const data = await response.json();
+  return data.map((item) => item.word).filter((w) => /^[a-z]{4,}$/i.test(w));
+}

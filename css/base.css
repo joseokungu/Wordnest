@@ -40,3 +40,6 @@ img { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Make the HTML "hidden" attribute always win over display rules */
+[hidden] { display: none !important; }

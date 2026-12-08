@@ -1,0 +1,42 @@
+.quiz-setup { display: grid; gap: var(--space-2); max-width: 520px; }
+.quiz-setup label { display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; color: var(--color-muted); }
+.quiz-setup fieldset { border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: var(--space-1) var(--space-2); }
+.quiz-setup legend { font-size: 0.875rem; color: var(--color-muted); padding: 0 4px; }
+.quiz-setup .checkbox-label { flex-direction: row; align-items: center; gap: var(--space-1); color: var(--color-text); font-size: 1rem; padding: 4px 0; }
+.deck-info { font-weight: 600; margin: 0; }
+.setup-message { color: var(--color-error); margin: 0; }
+
+.question-card { max-width: 640px; }
+.prompt-label { color: var(--color-muted); font-size: 0.875rem; margin-bottom: var(--space-1); }
+.prompt { font-family: var(--font-heading); font-size: 1.375rem; font-weight: 600; margin: 0 0 var(--space-1); }
+.hint { color: var(--color-muted); font-size: 0.875rem; min-height: 1.25rem; }
+
+.options { display: grid; gap: var(--space-1); margin-top: var(--space-2); }
+.option {
+  width: 100%; min-height: 48px; padding: var(--space-1) var(--space-2);
+  text-align: left; font: inherit; color: var(--color-text);
+  background: var(--color-surface); border: 2px solid var(--color-border);
+  border-radius: var(--radius-card); cursor: pointer;
+}
+.option:hover:not(:disabled) { border-color: var(--color-primary); }
+.option:disabled { cursor: default; }
+.option.is-correct { border-color: var(--color-success); background: rgba(43, 182, 115, 0.15); }
+.option.is-wrong { border-color: var(--color-error); background: rgba(229, 72, 77, 0.12); }
+.option-tag { font-weight: 600; font-size: 0.875rem; white-space: nowrap; }
+
+.type-form { display: flex; gap: var(--space-1); margin-top: var(--space-2); }
+.type-form input {
+  flex: 1; min-height: 48px; padding: 0 var(--space-2); font: inherit;
+  color: var(--color-text); background: var(--color-surface);
+  border: 2px solid var(--color-border); border-radius: var(--radius-card);
+}
+.type-form input:disabled { opacity: 0.7; }
+
+.feedback { margin-top: var(--space-2); padding: var(--space-2); border-radius: var(--radius-card); border: 2px solid var(--color-border); }
+.feedback-correct { border-color: var(--color-success); background: rgba(43, 182, 115, 0.12); }
+.feedback-wrong { border-color: var(--color-error); background: rgba(229, 72, 77, 0.1); }
+#next-btn { margin-top: var(--space-2); }
+
+.wrong-list { padding-left: var(--space-3); }
+.wrong-list li { margin-bottom: var(--space-1); }
+.wrong-list small { color: var(--color-muted); }

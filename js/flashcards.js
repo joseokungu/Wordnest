@@ -1,146 +1,156 @@
-// flashcards.js - flip-card study sessions
+// flashcards.js - study mode with flip cards
 import { getWords, updateWord } from "./storage.js";
 import { loadCategories } from "./categories.js";
-import { playWord } from "./audio.js";
+import { filterWords } from "./filters.js";
 import { shuffle } from "./utils.js";
+import { playWord } from "./audio.js";
 
-const $ = (selector) => document.querySelector(selector);
+const setupEl = document.querySelector("#setup");
+const studyEl = document.querySelector("#study");
+const summaryEl = document.querySelector("#summary");
+const categorySelect = document.querySelector("#deck-category");
+const shuffleCheckbox = document.querySelector("#deck-shuffle");
+const deckCountEl = document.querySelector("#deck-count");
+const setupMessageEl = document.querySelector("#setup-message");
+const startBtn = document.querySelector("#start-btn");
 
-const views = { setup: $("#fc-setup"), study: $("#fc-study"), summary: $("#fc-summary") };
-const categorySelect = $("#fc-category");
-const shuffleCheckbox = $("#fc-shuffle");
-const setupMessage = $("#fc-message");
+const progressEl = document.querySelector("#progress-bar");
+const progressTextEl = document.querySelector("#progress-text");
+const cardBtn = document.querySelector("#flashcard");
+const innerEl = document.querySelector("#flashcard-inner");
+const frontEl = document.querySelector("#face-front");
+const backEl = document.querySelector("#face-back");
+const frontWordEl = document.querySelector("#front-word");
+const frontPhoneticEl = document.querySelector("#front-phonetic");
+const backDefinitionEl = document.querySelector("#back-definition");
+const backExampleEl = document.querySelector("#back-example");
+const backNoteEl = document.querySelector("#back-note");
+const listenBtn = document.querySelector("#listen-btn");
+const knewBtn = document.querySelector("#knew-btn");
+const stillBtn = document.querySelector("#still-btn");
 
-const cardEl = $("#fc-card");
-const frontWord = $("#fc-front-word");
-const frontPhonetic = $("#fc-front-phonetic");
-const backFace = $("#fc-back");
-const backPos = $("#fc-back-pos");
-const backDefinition = $("#fc-back-definition");
-const backExample = $("#fc-back-example");
-const backNote = $("#fc-back-note");
-const listenBtn = $("#fc-listen");
-const knewBtn = $("#fc-knew");
-const learningBtn = $("#fc-learning");
-const progressBar = $("#fc-bar");
-const progressText = $("#fc-progress-text");
-const summaryText = $("#fc-summary-text");
-const missedBtn = $("#fc-missed");
+const knownCountEl = document.querySelector("#known-count");
+const missedCountEl = document.querySelector("#missed-count");
+const missedListEl = document.querySelector("#missed-list");
+const studyMissedBtn = document.querySelector("#study-missed-btn");
+const restartBtn = document.querySelector("#restart-btn");
 
-let session = null; // { cards, index, known, missed }
-let flipped = false;
+let deck = [];
+let index = 0;
+let known = [];
+let missed = [];
 
-function showView(name) {
-  Object.entries(views).forEach(([key, el]) => (el.hidden = key !== name));
+// ---------- setup ----------
+function selectedWords() {
+  const filtered = filterWords(getWords(), { category: categorySelect.value });
+  return shuffleCheckbox.checked ? shuffle(filtered) : filtered;
 }
 
-function setText(el, text) {
-  el.textContent = text || "";
-  el.hidden = !text;
+function updateDeckCount() {
+  const count = filterWords(getWords(), { category: categorySelect.value }).length;
+  deckCountEl.textContent = `${count} ${count === 1 ? "word" : "words"} in this deck`;
+  startBtn.disabled = count === 0;
 }
 
-/* ---------- Setup ---------- */
 async function initSetup() {
-  const words = getWords();
   const categories = await loadCategories();
-
-  categorySelect.replaceChildren();
-  const all = new Option(`All words (${words.length})`, "all");
+  const all = document.createElement("option");
+  all.value = "all";
+  all.textContent = "All words";
   categorySelect.append(all);
   categories.forEach((c) => {
-    const count = words.filter((w) => w.category === c.name).length;
-    if (count > 0) categorySelect.append(new Option(`${c.name} (${count})`, c.name));
+    const option = document.createElement("option");
+    option.value = c.name;
+    option.textContent = c.name;
+    categorySelect.append(option);
   });
 
-  if (words.length === 0) {
-    setupMessage.textContent = "You have no saved words yet. Search a word and save it first.";
-    $("#fc-start").disabled = true;
-  }
-  showView("setup");
+  setupMessageEl.hidden = getWords().length > 0;
+  categorySelect.addEventListener("change", updateDeckCount);
+  startBtn.addEventListener("click", () => startSession(selectedWords()));
+  updateDeckCount();
 }
 
-function startFromSetup() {
-  const category = categorySelect.value;
-  let cards = getWords().filter((w) => category === "all" || w.category === category);
-  if (cards.length === 0) {
-    setupMessage.textContent = "No words in this category.";
-    return;
-  }
-  if (shuffleCheckbox.checked) cards = shuffle(cards);
-  startSession(cards);
+// ---------- session ----------
+function showOnly(section) {
+  setupEl.hidden = section !== "setup";
+  studyEl.hidden = section !== "study";
+  summaryEl.hidden = section !== "summary";
 }
 
-/* ---------- Session ---------- */
-function startSession(cards) {
-  session = { cards, index: 0, known: [], missed: [] };
-  showView("study");
+function startSession(words) {
+  deck = words;
+  index = 0;
+  known = [];
+  missed = [];
+  showOnly("study");
   showCard();
 }
 
-function showCard() {
-  const card = session.cards[session.index];
-  flipped = false;
-  cardEl.classList.remove("is-flipped");
-  backFace.setAttribute("aria-hidden", "true");
-
-  frontWord.textContent = card.word;
-  setText(frontPhonetic, card.phonetic);
-  setText(backPos, card.partOfSpeech);
-  backDefinition.textContent = card.definition;
-  setText(backExample, card.example ? `"${card.example}"` : "");
-  setText(backNote, card.note ? `My note: ${card.note}` : "");
-
-  knewBtn.disabled = true;
-  learningBtn.disabled = true;
-
-  progressBar.max = session.cards.length;
-  progressBar.value = session.index;
-  progressText.textContent = `Card ${session.index + 1} of ${session.cards.length}`;
+function setFlipped(flipped) {
+  innerEl.classList.toggle("is-flipped", flipped);
+  frontEl.setAttribute("aria-hidden", String(flipped));
+  backEl.setAttribute("aria-hidden", String(!flipped));
+  knewBtn.disabled = !flipped;
+  stillBtn.disabled = !flipped;
 }
 
-function flipCard() {
-  flipped = !flipped;
-  cardEl.classList.toggle("is-flipped", flipped);
-  backFace.setAttribute("aria-hidden", String(!flipped));
-  if (flipped) {
-    knewBtn.disabled = false;
-    learningBtn.disabled = false;
-  }
+function showCard() {
+  const item = deck[index];
+
+  // reset the flip WITHOUT animation, so the next answer is never visible
+  innerEl.style.transition = "none";
+  setFlipped(false);
+  void innerEl.offsetWidth; // force the browser to apply the change
+  innerEl.style.transition = "";
+
+  frontWordEl.textContent = item.word;
+  frontPhoneticEl.textContent = item.phonetic || "";
+  backDefinitionEl.textContent = item.definition;
+  backExampleEl.textContent = item.example ? `"${item.example}"` : "";
+  backNoteEl.textContent = item.note ? `My note: ${item.note}` : "";
+
+  progressEl.max = deck.length;
+  progressEl.value = index;
+  progressTextEl.textContent = `Card ${index + 1} of ${deck.length}`;
+  cardBtn.focus();
 }
 
 function answer(knew) {
-  const card = session.cards[session.index];
-  (knew ? session.known : session.missed).push(card);
+  const item = deck[index];
+  (knew ? known : missed).push(item);
+  if (item.status === "new") updateWord(item.id, { status: "learning" });
 
-  // First time studied: a "new" word becomes "learning" (levels come in Step 7)
-  if (card.status === "new") updateWord(card.id, { status: "learning" });
-
-  session.index += 1;
-  if (session.index >= session.cards.length) {
-    finishSession();
-  } else {
+  index += 1;
+  if (index < deck.length) {
     showCard();
+  } else {
+    showSummary();
   }
 }
 
-function finishSession() {
-  progressBar.value = session.cards.length;
-  summaryText.textContent = `You knew ${session.known.length} of ${session.cards.length} words.`;
-  missedBtn.hidden = session.missed.length === 0;
-  showView("summary");
+function showSummary() {
+  knownCountEl.textContent = known.length;
+  missedCountEl.textContent = missed.length;
+  missedListEl.replaceChildren(
+    ...missed.map((item) => {
+      const li = document.createElement("li");
+      li.textContent = item.word;
+      return li;
+    })
+  );
+  studyMissedBtn.hidden = missed.length === 0;
+  showOnly("summary");
 }
 
-/* ---------- Events ---------- */
-$("#fc-start").addEventListener("click", startFromSetup);
-cardEl.addEventListener("click", flipCard);
-listenBtn.addEventListener("click", () => {
-  const card = session.cards[session.index];
-  playWord(card.word, card.audioUrl);
-});
+cardBtn.addEventListener("click", () => setFlipped(!innerEl.classList.contains("is-flipped")));
+listenBtn.addEventListener("click", () => playWord(deck[index].word, deck[index].audioUrl));
 knewBtn.addEventListener("click", () => answer(true));
-learningBtn.addEventListener("click", () => answer(false));
-$("#fc-again").addEventListener("click", () => startSession(shuffleCheckbox.checked ? shuffle(session.cards) : [...session.cards]));
-missedBtn.addEventListener("click", () => startSession([...session.missed]));
-$("#fc-change").addEventListener("click", initSetup);
+stillBtn.addEventListener("click", () => answer(false));
+studyMissedBtn.addEventListener("click", () => startSession([...missed]));
+restartBtn.addEventListener("click", () => {
+  showOnly("setup");
+  updateDeckCount();
+});
 
 initSetup();

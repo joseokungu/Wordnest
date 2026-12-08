@@ -85,3 +85,26 @@ export function addCustomCategory(name) {
     console.error("Could not save category:", error);
   }
 }
+
+// ---- Stats and quiz history (Step 7) ----
+const STATS_KEY = "wordnest_stats";
+
+export function getStats() {
+  try {
+    const stats = JSON.parse(localStorage.getItem(STATS_KEY)) || {};
+    return { quizHistory: [], ...stats };
+  } catch {
+    return { quizHistory: [] };
+  }
+}
+
+export function addQuizResult({ score, total }) {
+  const stats = getStats();
+  stats.quizHistory.push({ date: todayISO(), score, total });
+  stats.quizHistory = stats.quizHistory.slice(-50); // keep the last 50 only
+  try {
+    localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+  } catch (error) {
+    console.error("Could not save quiz result:", error);
+  }
+}

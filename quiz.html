@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz – WordNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/wordbank.css">
+  <link rel="stylesheet" href="css/flashcards.css">
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+  <header class="app-header">
+    <span class="logo">WordNest</span>
+    <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Switch light or dark theme">◐</button>
+  </header>
+
+  <nav class="app-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="wordbank.html">Words</a>
+    <a href="flashcards.html" aria-current="page">Study</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+
+  <main class="app-main">
+    <nav class="subnav" aria-label="Study modes">
+      <a href="flashcards.html">Flashcards</a>
+      <a href="quiz.html" aria-current="page">Quiz</a>
+    </nav>
+    <h1>Quiz</h1>
+
+    <!-- 1. Setup -->
+    <section id="setup" class="card quiz-setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">Set up your quiz</h2>
+      <label>Category
+        <select id="quiz-category" class="select"></select>
+      </label>
+      <label>Number of questions
+        <select id="quiz-count" class="select">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="15">15</option>
+          <option value="20">20</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Question types</legend>
+        <label class="checkbox-label"><input type="checkbox" name="qtype" value="def-to-word" checked> Definition → word</label>
+        <label class="checkbox-label"><input type="checkbox" name="qtype" value="word-to-def" checked> Word → definition</label>
+        <label class="checkbox-label"><input type="checkbox" name="qtype" value="fill-blank" checked> Fill in the blank</label>
+      </fieldset>
+      <p id="deck-info" class="deck-info" role="status"></p>
+      <p id="setup-message" class="setup-message" role="alert" hidden></p>
+      <button id="start-btn" class="btn btn-primary" type="button">Start quiz</button>
+    </section>
+
+    <!-- 2. Question -->
+    <section id="quiz" hidden aria-label="Quiz question">
+      <div class="progress-wrap">
+        <progress id="progress-bar" value="0" max="1" aria-label="Quiz progress"></progress>
+        <p id="progress-text" class="progress-text" role="status"></p>
+      </div>
+
+      <article class="card question-card">
+        <p id="prompt-label" class="prompt-label"></p>
+        <p id="prompt" class="prompt"></p>
+        <p id="hint" class="hint"></p>
+
+        <div id="options" class="options" role="group" aria-label="Answer choices"></div>
+
+        <form id="type-form" class="type-form" hidden>
+          <label for="type-input" class="visually-hidden">Your answer</label>
+          <input id="type-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type the word">
+          <button class="btn btn-primary" type="submit">Check</button>
+        </form>
+
+        <p id="feedback" class="feedback" role="status" hidden></p>
+        <button id="next-btn" class="btn btn-primary" type="button" hidden>Next question</button>
+      </article>
+    </section>
+
+    <!-- 3. Summary -->
+    <section id="summary" hidden aria-labelledby="summary-title">
+      <h2 id="summary-title">Quiz complete</h2>
+      <div class="summary-stats">
+        <article class="card stat-card"><div class="stat-value" id="score">0 / 0</div><div class="stat-label">Score</div></article>
+        <article class="card stat-card"><div class="stat-value" id="percent">0%</div><div class="stat-label">Accuracy</div></article>
+      </div>
+      <h3 id="wrong-title">Words to review</h3>
+      <ul id="wrong-list" class="wrong-list"></ul>
+      <div class="actions">
+        <button id="retry-btn" class="btn btn-primary" type="button">Retry missed words</button>
+        <button id="new-quiz-btn" class="btn btn-secondary" type="button">New quiz</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/quiz.js"></script>
+</body>
+</html>

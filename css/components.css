@@ -39,3 +39,16 @@
   color: var(--color-text);
   background: var(--color-surface);
 }
+
+.btn-success { background: var(--color-success); color: #0B2B1D; }
+.btn-warn { background: var(--color-accent); color: #3A2600; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Study modes switch (Flashcards | Quiz) */
+.subnav { display: flex; gap: var(--space-1); margin-bottom: var(--space-2); }
+.subnav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-2);
+  border-radius: var(--radius-pill); border: 2px solid var(--color-border);
+  text-decoration: none; color: var(--color-muted); font-weight: 600;
+}
+.subnav a[aria-current="page"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }

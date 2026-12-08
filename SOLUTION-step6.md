@@ -1,5 +1,7 @@
 # Step 6 solution (open ONLY after you tried)
 
+In `js/utils.js`:
+
 ```js
 export function shuffle(array) {
   const copy = [...array];
