@@ -1,5 +1,5 @@
 // flashcards.js - study mode with flip cards
-import { getWords, updateWord, recordActivity } from "./storage.js";
+import { getWords, updateWord, recordActivity, getSettings } from "./storage.js";
 import { loadCategories } from "./categories.js";
 import { filterWords } from "./filters.js";
 import { shuffle } from "./utils.js";
@@ -144,7 +144,13 @@ function showSummary() {
   showOnly("summary");
 }
 
-cardBtn.addEventListener("click", () => setFlipped(!innerEl.classList.contains("is-flipped")));
+cardBtn.addEventListener("click", () => {
+  const willFlip = !innerEl.classList.contains("is-flipped");
+  setFlipped(willFlip);
+  if (willFlip && getSettings().autoplayAudio) {
+    playWord(deck[index].word, deck[index].audioUrl); // after a tap, browsers allow sound
+  }
+});
 listenBtn.addEventListener("click", () => playWord(deck[index].word, deck[index].audioUrl));
 knewBtn.addEventListener("click", () => answer(true));
 stillBtn.addEventListener("click", () => answer(false));

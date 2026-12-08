@@ -64,3 +64,6 @@
   .app-main { grid-column: 2; grid-row: 2; padding-bottom: var(--space-2); }
   .stats-grid { grid-template-columns: repeat(4, 1fr); }
 }
+
+.header-actions { display: flex; align-items: center; gap: 4px; }
+.app-header .header-actions a.btn-icon { text-decoration: none; }

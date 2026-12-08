@@ -111,9 +111,9 @@ export function addQuizResult({ score, total }) {
 export function getSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem("wordnest_settings")) || {};
-    return { theme: "light", dailyGoal: 10, ...saved };
+    return { theme: "light", dailyGoal: 10, autoplayAudio: false, ...saved };
   } catch {
-    return { theme: "light", dailyGoal: 10 };
+    return { theme: "light", dailyGoal: 10, autoplayAudio: false };
   }
 }
 
@@ -128,4 +128,64 @@ export function recordActivity(count = 1) {
   } catch (error) {
     console.error("Could not save activity:", error);
   }
+}
+
+// merge new values into the saved settings: saveSettings({ dailyGoal: 20 })
+export function saveSettings(changes) {
+  const next = { ...getSettings(), ...changes };
+  try {
+    localStorage.setItem("wordnest_settings", JSON.stringify(next));
+    return true;
+  } catch (error) {
+    console.error("Could not save settings:", error);
+    return false;
+  }
+}
+
+// ---- Backup, restore and reset (Step 10) ----
+const DATA_KEYS = ["wordnest_words", "wordnest_stats", "wordnest_settings", "wordnest_categories"];
+const TEMP_KEYS = ["wordnest_cache", "wordnest_daily"];
+
+export function exportAllData() {
+  return {
+    words: getWords(),
+    categories: getCustomCategories(),
+    stats: getStats(),
+    settings: getSettings(),
+  };
+}
+
+// Replaces everything. If the browser refuses (storage full), the old data is restored.
+export function replaceAllData({ words, categories, stats, settings }) {
+  const entries = {
+    wordnest_words: JSON.stringify(words),
+    wordnest_categories: JSON.stringify(categories),
+    wordnest_stats: JSON.stringify(stats),
+    wordnest_settings: JSON.stringify(settings),
+  };
+  const previous = Object.fromEntries(DATA_KEYS.map((key) => [key, localStorage.getItem(key)]));
+  try {
+    Object.entries(entries).forEach(([key, value]) => localStorage.setItem(key, value));
+    TEMP_KEYS.forEach((key) => localStorage.removeItem(key));
+    return true;
+  } catch (error) {
+    console.error("Import failed, restoring old data:", error);
+    DATA_KEYS.forEach((key) => {
+      if (previous[key] === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, previous[key]);
+    });
+    return false;
+  }
+}
+
+export function clearAllData() {
+  [...DATA_KEYS, ...TEMP_KEYS].forEach((key) => localStorage.removeItem(key));
+}
+
+// Approximate size (in bytes) of everything WordNest keeps in this browser
+export function getStorageSize() {
+  return [...DATA_KEYS, ...TEMP_KEYS].reduce((total, key) => {
+    const value = localStorage.getItem(key);
+    return total + (value ? new Blob([value]).size : 0);
+  }, 0);
 }

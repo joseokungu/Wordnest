@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings – WordNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/wordbank.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+  <header class="app-header">
+    <span class="logo">WordNest</span>
+    <div class="header-actions">
+      <a class="btn btn-icon" href="settings.html" aria-label="Settings" aria-current="page">⚙</a>
+      <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Switch light or dark theme">◐</button>
+    </div>
+  </header>
+
+  <nav class="app-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="wordbank.html">Words</a>
+    <a href="flashcards.html">Study</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+
+  <main class="app-main">
+    <h1>Settings</h1>
+    <p id="settings-message" class="form-message" role="status"></p>
+
+    <section class="card settings-group" aria-labelledby="appearance-title">
+      <h2 id="appearance-title">Appearance</h2>
+      <label>Theme
+        <select id="theme-select" class="select">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">Same as my device</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card settings-group" aria-labelledby="study-title">
+      <h2 id="study-title">Study</h2>
+      <label>Daily review goal
+        <select id="goal-select" class="select">
+          <option value="5">5 words</option>
+          <option value="10">10 words</option>
+          <option value="15">15 words</option>
+          <option value="20">20 words</option>
+        </select>
+      </label>
+      <p class="settings-help">The most words you will review in one daily review.</p>
+      <label class="checkbox-label">
+        <input id="autoplay-input" type="checkbox">
+        <span>Play the pronunciation when I flip a flashcard</span>
+      </label>
+    </section>
+
+    <section class="card settings-group" aria-labelledby="data-title">
+      <h2 id="data-title">Your data</h2>
+      <p class="settings-help">Everything stays in this browser. Export a backup before you change phone or clear your browser data.</p>
+      <p id="storage-info" class="settings-help" role="status"></p>
+      <div class="actions">
+        <button id="export-btn" class="btn btn-primary" type="button">Export backup</button>
+        <label class="btn btn-secondary file-btn">Import backup
+          <input id="import-input" class="visually-hidden" type="file" accept="application/json,.json">
+        </label>
+      </div>
+      <p id="data-message" class="form-message" role="status"></p>
+    </section>
+
+    <section class="card settings-group danger-zone" aria-labelledby="danger-title">
+      <h2 id="danger-title">Danger zone</h2>
+      <p class="settings-help">Delete all words, progress and settings from this browser.</p>
+      <div class="actions">
+        <button id="reset-btn" class="btn btn-danger" type="button">Delete all my data</button>
+      </div>
+    </section>
+
+    <section class="settings-group" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p class="settings-help">WordNest · Grow your words. Definitions and audio come from the Free Dictionary API, suggestions from the Datamuse API.</p>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/settings.js"></script>
+</body>
+</html>
