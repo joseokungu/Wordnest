@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3B4BA0">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <link rel="manifest" href="manifest.json">
   <title>WordNest – Grow your words</title>
   <meta name="description" content="Learn, save, and review English vocabulary.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +18,9 @@
   <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <noscript><p class="noscript">WordNest needs JavaScript. Please turn it on in your browser settings.</p></noscript>
+
   <header class="app-header">
     <span class="logo">WordNest</span>
     <div class="header-actions">
@@ -29,7 +36,7 @@
     <a href="progress.html">Progress</a>
   </nav>
 
-  <main class="app-main">
+  <main id="main" class="app-main" tabindex="-1">
     <form id="search-form" class="search-form" role="search">
       <label for="word-input" class="visually-hidden">Search a word</label>
       <input id="word-input" name="word" type="search" placeholder="Search a word..." autocomplete="off" list="suggestions">

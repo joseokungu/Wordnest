@@ -6,8 +6,8 @@
   font: inherit; color: var(--color-text); background: var(--color-bg);
   border: 1px solid var(--color-border); border-radius: 8px; resize: vertical;
 }
-.btn-danger { background: transparent; color: var(--color-error); border: 2px solid var(--color-error); }
-.btn-danger:hover { background: var(--color-error); color: #fff; }
+.btn-danger { background: transparent; color: var(--color-error-text); border: 2px solid var(--color-error); }
+.btn-danger:hover { background: var(--color-error-strong); border-color: var(--color-error-strong); color: #fff; }
 .word-count { color: var(--color-muted); font-size: 0.875rem; }
 
 @media (min-width: 700px) { .word-list { grid-template-columns: repeat(2, 1fr); } }
@@ -21,7 +21,7 @@
 }
 .card-meta { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
 .new-category { margin-bottom: var(--space-1); }
-#category-message { min-height: 1.5rem; color: var(--color-success); font-size: 0.875rem; }
-#category-message.status-error { color: var(--color-error); }
+#category-message { min-height: 1.5rem; color: var(--color-success-text); font-size: 0.875rem; }
+#category-message.status-error { color: var(--color-error-text); }
 
 .review-info { color: var(--color-muted); font-size: 0.875rem; margin-top: var(--space-1); }

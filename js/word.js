@@ -28,7 +28,7 @@ function renderWord(entry) {
   resultEl.replaceChildren();
 
   const header = createElement("div", "word-header");
-  header.append(createElement("h1", "word-title", entry.word));
+  header.append(createElement("h2", "word-title", entry.word));
   if (entry.phonetic) header.append(createElement("span", "word-phonetic", entry.phonetic));
 
   const audioBtn = createElement("button", "btn btn-secondary", "Listen");
@@ -56,7 +56,7 @@ function renderWord(entry) {
 
   entry.meanings.forEach((meaning) => {
     const card = createElement("section", "card meaning-card");
-    card.append(createElement("h2", "meaning-pos", meaning.partOfSpeech));
+    card.append(createElement("h3", "meaning-pos", meaning.partOfSpeech));
 
     const list = createElement("ol", "definition-list");
     meaning.definitions.forEach((d) => {

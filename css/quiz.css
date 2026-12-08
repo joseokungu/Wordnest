@@ -4,7 +4,7 @@
 .quiz-setup legend { font-size: 0.875rem; color: var(--color-muted); padding: 0 4px; }
 .quiz-setup .checkbox-label { flex-direction: row; align-items: center; gap: var(--space-1); color: var(--color-text); font-size: 1rem; padding: 4px 0; }
 .deck-info { font-weight: 600; margin: 0; }
-.setup-message { color: var(--color-error); margin: 0; }
+.setup-message { color: var(--color-error-text); margin: 0; }
 
 .question-card { max-width: 640px; }
 .prompt-label { color: var(--color-muted); font-size: 0.875rem; margin-bottom: var(--space-1); }

@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3B4BA0">
+  <meta name="description" content="Theme, daily goal, backup and reset for WordNest.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <link rel="manifest" href="manifest.json">
   <title>Settings – WordNest</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +20,9 @@
   <link rel="stylesheet" href="css/settings.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <noscript><p class="noscript">WordNest needs JavaScript. Please turn it on in your browser settings.</p></noscript>
+
   <header class="app-header">
     <span class="logo">WordNest</span>
     <div class="header-actions">
@@ -30,7 +38,7 @@
     <a href="progress.html">Progress</a>
   </nav>
 
-  <main class="app-main">
+  <main id="main" class="app-main" tabindex="-1">
     <h1>Settings</h1>
     <p id="settings-message" class="form-message" role="status"></p>
 

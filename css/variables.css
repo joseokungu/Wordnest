@@ -1,10 +1,15 @@
-/* WordNest design tokens */
+/* WordNest design tokens
+   Text colours were checked for WCAG AA contrast (4.5:1) in light and dark mode. */
 :root {
-  --color-primary: #3B4BA0;
-  --color-primary-dark: #2D3A80;
+  --color-primary: #3B4BA0;          /* links, accents, borders */
+  --color-primary-strong: #3B4BA0;   /* backgrounds with white text (buttons, header) */
+  --color-primary-hover: #2D3A80;
   --color-accent: #F5A623;
-  --color-success: #2BB673;
-  --color-error: #E5484D;
+  --color-success: #2BB673;          /* backgrounds, borders */
+  --color-success-text: #17774A;     /* text on light backgrounds */
+  --color-error: #E5484D;            /* borders */
+  --color-error-text: #C42B31;       /* text on light backgrounds */
+  --color-error-strong: #C42B31;     /* backgrounds with white text */
   --color-bg: #F7F8FC;
   --color-surface: #FFFFFF;
   --color-text: #1F2430;
@@ -30,7 +35,10 @@
   --color-text: #EEF0F8;
   --color-muted: #A3AAC2;
   --color-border: #2B3350;
-  --color-primary: #7C8CE0;
-  --color-primary-dark: #9AA7EC;
+  --color-primary: #9AA7EC;
+  --color-primary-strong: #4A5BC0;
+  --color-primary-hover: #3B4BA0;
+  --color-success-text: #4FD08F;
+  --color-error-text: #FF8A8E;
   --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.4);
 }

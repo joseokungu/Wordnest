@@ -16,7 +16,7 @@
 .badge-description { font-size: 0.875rem; color: var(--color-muted); }
 .badge-status { font-size: 0.875rem; font-weight: 600; margin: 0; }
 .badge.is-unlocked { border-color: var(--color-success); }
-.badge.is-unlocked .badge-status { color: var(--color-success); }
+.badge.is-unlocked .badge-status { color: var(--color-success-text); }
 .badge.is-locked .badge-icon { filter: grayscale(1); opacity: 0.5; }
 .badge.is-locked { opacity: 0.85; }
 
