@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards – WordNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/wordbank.css">
+  <link rel="stylesheet" href="css/flashcards.css">
+</head>
+<body>
+  <header class="app-header">
+    <span class="logo">WordNest</span>
+    <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Switch light or dark theme">◐</button>
+  </header>
+
+  <nav class="app-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="wordbank.html">Words</a>
+    <a href="flashcards.html" aria-current="page">Study</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+
+  <main class="app-main">
+    <h1>Flashcards</h1>
+
+    <!-- 1. Setup -->
+    <section id="fc-setup" class="card fc-panel" aria-labelledby="fc-setup-title">
+      <h2 id="fc-setup-title">Choose what to study</h2>
+      <div class="fc-setup-form">
+        <label>Category
+          <select id="fc-category" class="select"></select>
+        </label>
+        <label class="checkbox-row">
+          <input id="fc-shuffle" type="checkbox" checked> Shuffle the cards
+        </label>
+        <button id="fc-start" class="btn btn-primary" type="button">Start studying</button>
+        <p id="fc-message" role="status"></p>
+      </div>
+    </section>
+
+    <!-- 2. Study -->
+    <section id="fc-study" class="fc-panel" aria-label="Flashcard study" hidden>
+      <div class="fc-progress">
+        <progress id="fc-bar" value="0" max="1" aria-label="Session progress"></progress>
+        <p id="fc-progress-text" aria-live="polite"></p>
+      </div>
+
+      <div class="flip-scene">
+        <button id="fc-card" class="flip-card" type="button" aria-label="Flip the card to see the meaning">
+          <span class="flip-face flip-front">
+            <span id="fc-front-word" class="fc-word"></span>
+            <span id="fc-front-phonetic" class="fc-phonetic"></span>
+            <span class="fc-hint">Tap the card to see the meaning</span>
+          </span>
+          <span id="fc-back" class="flip-face flip-back" aria-hidden="true">
+            <span id="fc-back-pos" class="fc-pos"></span>
+            <span id="fc-back-definition" class="fc-definition"></span>
+            <span id="fc-back-example" class="fc-example"></span>
+            <span id="fc-back-note" class="fc-note"></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="fc-listen-row">
+        <button id="fc-listen" class="btn btn-secondary" type="button">Listen</button>
+      </div>
+
+      <div class="fc-answers">
+        <button id="fc-learning" class="btn btn-warn" type="button" disabled>Still learning</button>
+        <button id="fc-knew" class="btn btn-success" type="button" disabled>I knew it</button>
+      </div>
+    </section>
+
+    <!-- 3. Summary -->
+    <section id="fc-summary" class="card fc-panel" aria-labelledby="fc-summary-title" hidden>
+      <h2 id="fc-summary-title">Session complete</h2>
+      <p id="fc-summary-text" role="status"></p>
+      <div class="actions">
+        <button id="fc-missed" class="btn btn-primary" type="button">Study missed words</button>
+        <button id="fc-again" class="btn btn-secondary" type="button">Study again</button>
+        <button id="fc-change" class="btn btn-secondary" type="button">Change category</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/flashcards.js"></script>
+</body>
+</html>
