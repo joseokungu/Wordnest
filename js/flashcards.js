@@ -106,7 +106,7 @@ function showCard() {
 
   frontWordEl.textContent = item.word;
   frontPhoneticEl.textContent = item.phonetic || "";
-  backDefinitionEl.textContent = item.definition;
+  backDefinitionEl.textContent = item.definition || "No definition yet.";
   backExampleEl.textContent = item.example ? `"${item.example}"` : "";
   backNoteEl.textContent = item.note ? `My note: ${item.note}` : "";
 

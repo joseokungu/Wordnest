@@ -26,7 +26,7 @@ export function isSaved(word) {
 }
 
 // entry = the object returned by fetchDefinition()
-export function addWord(entry) {
+export function addWord(entry, extra = {}) {
   if (isSaved(entry.word)) return { added: false, reason: "duplicate" };
 
   const meaning = entry.meanings[0];
@@ -40,7 +40,7 @@ export function addWord(entry) {
     partOfSpeech: meaning?.partOfSpeech || "",
     definition: firstDefinition?.definition || "",
     example: firstDefinition?.example || "",
-    note: "",
+    note: (extra.note || "").slice(0, 400),
     category: "General",
     status: "new",       // new -> learning -> mastered
     level: 0,            // spaced repetition level (Step 6)
@@ -111,9 +111,9 @@ export function addQuizResult({ score, total }) {
 export function getSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem("wordnest_settings")) || {};
-    return { theme: "light", dailyGoal: 10, autoplayAudio: false, ...saved };
+    return { theme: "light", dailyGoal: 10, autoplayAudio: false, translationLang: "off", ...saved };
   } catch {
-    return { theme: "light", dailyGoal: 10, autoplayAudio: false };
+    return { theme: "light", dailyGoal: 10, autoplayAudio: false, translationLang: "off" };
   }
 }
 
@@ -144,7 +144,7 @@ export function saveSettings(changes) {
 
 // ---- Backup, restore and reset (Step 10) ----
 const DATA_KEYS = ["wordnest_words", "wordnest_stats", "wordnest_settings", "wordnest_categories"];
-const TEMP_KEYS = ["wordnest_cache", "wordnest_daily"];
+const TEMP_KEYS = ["wordnest_cache", "wordnest_daily", "wordnest_translations"];
 
 export function exportAllData() {
   return {
@@ -219,4 +219,88 @@ export function cacheEntry(word, entry) {
   } catch (error) {
     console.warn("Could not cache the word:", error);
   }
+}
+
+// ---- Step 13: translation cache and bulk import ----
+const TRANSLATIONS_KEY = "wordnest_translations";
+const TRANSLATIONS_LIMIT = 100;
+
+export function getCachedTranslation(word, lang) {
+  try {
+    const cache = JSON.parse(localStorage.getItem(TRANSLATIONS_KEY)) || {};
+    return cache[`${lang}:${word.toLowerCase()}`]?.list || null;
+  } catch {
+    return null;
+  }
+}
+
+export function cacheTranslation(word, lang, list) {
+  try {
+    const cache = JSON.parse(localStorage.getItem(TRANSLATIONS_KEY)) || {};
+    cache[`${lang}:${word.toLowerCase()}`] = { list, time: Date.now() };
+    const keys = Object.keys(cache);
+    if (keys.length > TRANSLATIONS_LIMIT) {
+      keys
+        .sort((a, b) => cache[a].time - cache[b].time)
+        .slice(0, keys.length - TRANSLATIONS_LIMIT)
+        .forEach((key) => delete cache[key]);
+    }
+    localStorage.setItem(TRANSLATIONS_KEY, JSON.stringify(cache));
+  } catch (error) {
+    console.warn("Could not cache the translation:", error);
+  }
+}
+
+const DEFAULT_CATEGORY_NAMES = ["General", "Daily Life", "Work", "School", "Travel", "Emotions"];
+
+// list = [{ word, note, category, definition, phonetic, audioUrl, partOfSpeech, example }]
+// Adds only the words that are not saved yet. One single write to localStorage.
+export function addWords(list) {
+  const words = getWords();
+  const existing = new Set(words.map((w) => w.word.toLowerCase()));
+  const today = todayISO();
+
+  const categories = new Map(
+    [...DEFAULT_CATEGORY_NAMES, ...getCustomCategories()].map((name) => [name.toLowerCase(), name])
+  );
+  const newCategories = [];
+
+  let added = 0;
+  let duplicates = 0;
+  list.forEach((item, i) => {
+    const key = item.word.toLowerCase();
+    if (existing.has(key)) { duplicates += 1; return; }
+    existing.add(key);
+
+    let category = "General";
+    const wanted = (item.category || "").trim().slice(0, 24);
+    if (wanted) {
+      if (!categories.has(wanted.toLowerCase())) {
+        categories.set(wanted.toLowerCase(), wanted);
+        newCategories.push(wanted);
+      }
+      category = categories.get(wanted.toLowerCase());
+    }
+
+    words.push({
+      id: `${Date.now()}${String(i).padStart(3, "0")}`,
+      word: item.word,
+      phonetic: item.phonetic || "",
+      audioUrl: item.audioUrl || "",
+      partOfSpeech: item.partOfSpeech || "",
+      definition: item.definition || "",
+      example: item.example || "",
+      note: (item.note || "").slice(0, 400),
+      category,
+      status: "new",
+      level: 0,
+      nextReview: today,
+      dateAdded: today,
+    });
+    added += 1;
+  });
+
+  const ok = saveWords(words);
+  if (ok) newCategories.forEach(addCustomCategory);
+  return { added: ok ? added : 0, duplicates, ok };
 }

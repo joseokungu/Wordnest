@@ -78,6 +78,7 @@ function cleanSettings(settings) {
     theme: THEMES.includes(source.theme) ? source.theme : "light",
     dailyGoal: GOALS.includes(source.dailyGoal) ? source.dailyGoal : 10,
     autoplayAudio: source.autoplayAudio === true,
+    translationLang: ["off", "fr", "sw"].includes(source.translationLang) ? source.translationLang : "off",
   };
 }
 

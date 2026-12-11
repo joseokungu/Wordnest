@@ -72,6 +72,60 @@
       <button class="btn btn-secondary" type="submit">Add category</button>
     </form>
     <p id="category-message" role="status"></p>
+    <details class="card tools-card">
+      <summary>Import, export and share</summary>
+
+      <section class="tool-section" aria-labelledby="csv-heading">
+        <h2 id="csv-heading">Import words from a CSV file</h2>
+        <p class="settings-help">One word per row. You can add columns <code>note</code>, <code>category</code> and <code>definition</code>. A header row is optional. Commas and semicolons both work.</p>
+        <div class="actions">
+          <label class="btn btn-secondary file-btn">Choose CSV file
+            <input id="csv-file" class="visually-hidden" type="file" accept=".csv,text/csv,text/plain">
+          </label>
+          <button id="csv-template-btn" class="btn btn-secondary" type="button">Download template</button>
+        </div>
+        <div id="csv-preview" hidden>
+          <p id="csv-summary" role="status"></p>
+          <ul id="csv-sample" class="plain-list"></ul>
+          <label class="checkbox-label"><input id="csv-lookup" type="checkbox" checked> <span>Look up definitions online (a few seconds for every 10 words)</span></label>
+          <progress id="csv-progress" value="0" max="1" hidden aria-label="Import progress"></progress>
+          <button id="csv-import-btn" class="btn btn-primary" type="button">Import words</button>
+        </div>
+        <p id="csv-message" class="form-message" role="status"></p>
+      </section>
+
+      <section class="tool-section" aria-labelledby="export-heading">
+        <h2 id="export-heading">Export your words as CSV</h2>
+        <label>Separator
+          <select id="csv-delimiter" class="select">
+            <option value=",">Comma (,)</option>
+            <option value=";">Semicolon (;) – for Excel in French</option>
+          </select>
+        </label>
+        <button id="csv-export-btn" class="btn btn-secondary" type="button">Export CSV</button>
+      </section>
+
+      <section class="tool-section" aria-labelledby="share-heading-tools">
+        <h2 id="share-heading-tools">Share this list with a link</h2>
+        <p class="settings-help">The link contains the words shown above (use the filters to choose them). Your progress is never shared.</p>
+        <label>List title
+          <input id="share-name" class="text-input" type="text" maxlength="60" placeholder="Example: Work words">
+        </label>
+        <label class="checkbox-label"><input id="share-notes" type="checkbox" checked> <span>Include my notes</span></label>
+        <button id="share-btn" class="btn btn-primary" type="button">Create link</button>
+        <div id="share-output" hidden>
+          <label>Your link
+            <input id="share-link" class="text-input" type="text" readonly>
+          </label>
+          <div class="actions">
+            <button id="copy-link-btn" class="btn btn-secondary" type="button">Copy link</button>
+            <button id="native-share-btn" class="btn btn-secondary" type="button" hidden>Share…</button>
+          </div>
+        </div>
+        <p id="share-message" class="form-message" role="status"></p>
+      </section>
+    </details>
+
     <p id="word-count" class="word-count"></p>
 
     <p id="empty-message" class="card" hidden>

@@ -1,7 +1,8 @@
 // word.js - logic of word.html: read the word, fetch it, show it
 import { fetchDefinition, fetchSimilarSpelling } from "./api.js";
 import { playWord } from "./audio.js";
-import { addWord, isSaved } from "./storage.js";
+import { addWord, isSaved, getWords, updateWord, getSettings } from "./storage.js";
+import { translateWord, mergeNote, LANGUAGES } from "./translate.js";
 
 const statusEl = document.querySelector("#status");
 const resultEl = document.querySelector("#result");
@@ -24,8 +25,38 @@ function createElement(tag, className, text) {
   return el;
 }
 
+// Optional card: suggestions from the translation service. onUse(text) returns a message.
+function buildTranslationCard(word, lang, onUse) {
+  const card = createElement("section", "card translation-card");
+  card.append(createElement("h3", "", `${LANGUAGES[lang]} translation (suggestion)`));
+
+  const status = createElement("p", "settings-help", "Looking for a translation...");
+  status.setAttribute("role", "status");
+  const choices = createElement("div", "actions");
+  card.append(status, choices);
+
+  translateWord(word, lang)
+    .then((suggestions) => {
+      if (!suggestions.length) {
+        status.textContent = "No translation found for this word.";
+        return;
+      }
+      status.textContent = "Suggestions can be wrong. Tap one to use it as your note.";
+      suggestions.forEach((text) => {
+        const button = createElement("button", "btn btn-secondary", text);
+        button.type = "button";
+        button.addEventListener("click", () => (status.textContent = onUse(text)));
+        choices.append(button);
+      });
+    })
+    .catch((error) => (status.textContent = error.message));
+
+  return card;
+}
+
 function renderWord(entry) {
   resultEl.replaceChildren();
+  let pendingNote = ""; // a translation chosen BEFORE saving the word
 
   const header = createElement("div", "word-header");
   header.append(createElement("h2", "word-title", entry.word));
@@ -36,6 +67,7 @@ function renderWord(entry) {
   audioBtn.setAttribute("aria-label", `Listen to the word ${entry.word}`);
   audioBtn.addEventListener("click", () => playWord(entry.word, entry.audioUrl));
   header.append(audioBtn);
+
   const saveBtn = createElement("button", "btn btn-primary", "Save word");
   saveBtn.type = "button";
   if (isSaved(entry.word)) {
@@ -43,7 +75,7 @@ function renderWord(entry) {
     saveBtn.disabled = true;
   }
   saveBtn.addEventListener("click", () => {
-    const result = addWord(entry);
+    const result = addWord(entry, { note: pendingNote });
     if (result.added) {
       saveBtn.textContent = "Saved ✓";
       saveBtn.disabled = true;
@@ -53,6 +85,21 @@ function renderWord(entry) {
   });
   header.append(saveBtn);
   resultEl.append(header);
+
+  const lang = getSettings().translationLang;
+  if (LANGUAGES[lang]) {
+    resultEl.append(
+      buildTranslationCard(entry.word, lang, (text) => {
+        const saved = getWords().find((w) => w.word.toLowerCase() === entry.word.toLowerCase());
+        if (saved) {
+          updateWord(saved.id, { note: mergeNote(saved.note, text) });
+          return `Added to your note for "${entry.word}".`;
+        }
+        pendingNote = mergeNote(pendingNote, text);
+        return "OK. It will be saved as your note when you save the word.";
+      })
+    );
+  }
 
   entry.meanings.forEach((meaning) => {
     const card = createElement("section", "card meaning-card");
@@ -72,7 +119,6 @@ function renderWord(entry) {
     }
     resultEl.append(card);
   });
-
 }
 
 async function showDidYouMean(word) {

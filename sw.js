@@ -10,7 +10,7 @@
 // It rewrites the block below and changes VERSION, so users get the new files.
 
 // <GENERATED-START>
-const VERSION = "67f9b361cb";
+const VERSION = "64dfe18ae6";
 const ASSETS = [
   "./",
   "css/base.css",
@@ -37,6 +37,7 @@ const ASSETS = [
   "js/audio.js",
   "js/backup.js",
   "js/categories.js",
+  "js/csv.js",
   "js/daily.js",
   "js/filters.js",
   "js/flashcards.js",
@@ -47,17 +48,23 @@ const ASSETS = [
   "js/quiz.js",
   "js/search.js",
   "js/settings.js",
+  "js/share-page.js",
+  "js/share.js",
   "js/srs.js",
   "js/stats.js",
   "js/storage.js",
   "js/theme.js",
+  "js/translate.js",
   "js/utils.js",
   "js/word.js",
+  "js/wordbank-tools.js",
   "js/wordbank.js",
+  "js/wordlist.js",
   "manifest.json",
   "progress.html",
   "quiz.html",
   "settings.html",
+  "share.html",
   "word.html",
   "wordbank.html"
 ];

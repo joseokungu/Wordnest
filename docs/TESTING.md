@@ -42,6 +42,20 @@ Device / browser: ______________________   Date: ______________
 - [ ] Back online: the offline message disappears
 - [ ] After a new deploy: "A new version is ready" appears and "Reload now" works
 
+## Translation, CSV and sharing
+- [ ] Settings → Translation notes → French. Search `resilient`: a translation card with suggestions appears
+- [ ] Tap a suggestion before saving, then Save word: the note is filled. Tap one after saving: the note is updated
+- [ ] Words page: "Suggest French translation" fills the note of a word
+- [ ] Translation off (default): no translation card and no button
+- [ ] Offline: the translation card says it needs internet; nothing crashes
+- [ ] Download the CSV template, add 3 words, import it with "Look up definitions": words appear with definitions
+- [ ] Import the same file again: "already in your word bank", nothing duplicated
+- [ ] Import a file with a semicolon separator and accents, then one with a wrong first column: clear messages
+- [ ] Export CSV and open it in Excel / Google Sheets: accents are correct
+- [ ] Filter by a category, "Create link", open the link in a private window: the list appears; "Add to my word bank" works
+- [ ] Open `share.html` without a list, and with a damaged link: friendly error
+- [ ] Copy link works; on a phone the "Share…" button opens the share sheet
+
 ## Layout and accessibility
 - [ ] 360 px wide (small phone): no sideways scrolling, bottom navigation visible
 - [ ] 768 px and 1280 px: sidebar appears on wide screens

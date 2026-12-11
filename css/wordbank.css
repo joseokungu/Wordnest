@@ -25,3 +25,18 @@
 #category-message.status-error { color: var(--color-error-text); }
 
 .review-info { color: var(--color-muted); font-size: 0.875rem; margin-top: var(--space-1); }
+
+/* Import, export and share box */
+.tools-card { margin: var(--space-2) 0; }
+.tools-card summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.tool-section { display: grid; gap: var(--space-1); padding-top: var(--space-2); border-top: 1px solid var(--color-border); margin-top: var(--space-2); }
+.tool-section h2 { font-size: 1.125rem; margin: 0; }
+.tool-section label { display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; color: var(--color-muted); }
+.tool-section .checkbox-label { flex-direction: row; font-size: 1rem; color: var(--color-text); }
+.plain-list { margin: 0; padding-left: var(--space-3); }
+.settings-help { color: var(--color-muted); font-size: 0.875rem; margin: 0; }
+.file-btn { position: relative; }
+.file-btn:focus-within { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.translation-card { margin-bottom: var(--space-2); }
+.share-list { padding-left: var(--space-3); margin: var(--space-2) 0; }
+.share-list li { margin-bottom: 4px; }

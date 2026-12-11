@@ -4,10 +4,8 @@ WordNest is a web app that helps English learners **discover, save, practice and
 It uses real dictionary data (definitions, pronunciation, examples), a personal word bank, flashcards,
 quizzes and spaced repetition. There is no account: everything is saved in the browser.
 
-**Live site:** https://english-wordnest.netlify.app/
-
-**Course:** WDD 330 – Final Project
-**Author:** José Okitandende Okungu
+**Live site:** `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/`  ← replace after deployment
+**Course:** WDD 330 – Final Project · **Author:** José Okitandende Okungu
 
 ## Features
 
@@ -24,11 +22,17 @@ quizzes and spaced repetition. There is no account: everything is saved in the b
 | 9 | Progress: streak, 7-day chart, badges, quiz history | `progress.html` |
 | 10 | Settings: theme, daily goal, backup/restore, reset | `settings.html` |
 | 11 | Offline mode: works without internet after the first visit | `sw.js`, `js/pwa.js` |
+| 12 | Optional translation notes (French or Swahili) | `js/translate.js`, Settings |
+| 13 | Import a word list from a CSV file, export words to CSV | `js/csv.js`, `js/wordbank-tools.js` |
+| 14 | Share a word list with a link | `js/share.js`, `share.html` |
 
 ## External data sources (no API key needed)
 
 - **Free Dictionary API** – `https://api.dictionaryapi.dev/api/v2/entries/en/{word}`
   Used for: word, phonetic, audio URL, part of speech, definitions, examples, synonyms.
+- **MyMemory Translation API** (optional, off by default) – `https://api.mymemory.translated.net/get?q={word}&langpair=en|fr`
+  Used for: translation suggestions (French or Swahili) that the learner can add to a word's note.
+  When the option is on, the looked-up word is sent to this service. Suggestions can be wrong, so the learner always chooses.
 - **Datamuse API** – `https://api.datamuse.com/sug`, `/words?sp=`
   Used for: search autocomplete, "Did you mean…?" spelling suggestions, look-alike words for quiz answers.
 
@@ -41,18 +45,21 @@ quizzes and spaced repetition. There is no account: everything is saved in the b
 | `wordnest_stats` | Quiz history and cards answered per day (streak, chart) |
 | `wordnest_settings` | Theme, daily goal, audio option |
 | `wordnest_daily` | Today's Word of the Day (cache) |
+| `wordnest_cache` | Last 50 dictionary lookups (offline lookups) |
+| `wordnest_translations` | Last 100 translation suggestions |
 
 Users can export all of this to a JSON file and restore it from **Settings**.
 
 ## Project structure
 
 ```
-index.html  word.html  wordbank.html  flashcards.html  quiz.html  progress.html  settings.html
+index.html  word.html  wordbank.html  flashcards.html  quiz.html  progress.html  settings.html  share.html
 manifest.json  sw.js
 css/   variables · base · layout · components · word · wordbank · flashcards · quiz · progress · settings
 js/    main · theme · storage · api · search · word · wordbank · filters · categories
        flashcards · questions · quiz · srs · daily · stats · achievements · progress
        settings · backup · audio · pwa · utils
+       translate · csv · wordlist · share · share-page · wordbank-tools
 data/  categories.json · starter-words.json · achievements.json
 images/ logo.svg · icon-192.png · icon-512.png · icon-maskable-512.png
 docs/  TESTING.md
@@ -71,6 +78,24 @@ ES modules and `fetch()` do not work when you double-click a file. Use a local s
 
 Offline mode is switched off on `localhost` so that it does not hide your changes. To test it there, open `http://localhost:8000/index.html?sw`.
 
+## Deploy to GitHub Pages
+
+1. Create an empty repository on GitHub (for example `wordnest`).
+2. In the project folder, first refresh the offline file list, then publish:
+   ```
+   node tools/update-sw.mjs
+   git init
+   git add .
+   git commit -m "WordNest final project"
+   git branch -M main
+   git remote add origin https://github.com/YOUR-USERNAME/wordnest.git
+   git push -u origin main
+   ```
+3. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
+4. Wait one or two minutes, then open `https://YOUR-USERNAME.github.io/wordnest/`.
+
+All paths in the project are relative, so the site works from a sub-folder like `/wordnest/`.
+
 ## Accessibility
 
 - Semantic HTML (header, nav, main), one `h1` per page, "Skip to main content" link.
@@ -84,6 +109,25 @@ Offline mode is switched off on `localhost` so that it does not hide your change
 - Searching a **new** word needs internet. Words searched before (last 50), saved words, flashcards, quizzes, progress and settings work offline.
 - Data lives in one browser. Use Export/Import to move it to another device.
 - Dictionary data is English only. Some words have no audio or no example sentence.
+
+## CSV files and shared lists
+
+**Import (Words page → "Import, export and share").** One word per row. Optional columns: `note`, `category`, `definition`
+(header row optional; commas, semicolons and tabs are detected). Example:
+
+```
+word;note;category
+resilient;résilient;School
+borrow;emprunter;Daily Life
+```
+
+Up to 500 words, 1 MB. New words can be looked up in the dictionary while importing. Words already saved are skipped.
+**Export** writes the same format (with a BOM so Excel shows accents; choose `;` for Excel in French).
+
+**Share link.** The words shown in the word bank (use the filters to choose) become a link such as
+`.../share.html#zq1YqU7...`. There is no server: the list is compressed and stored inside the link after the `#`,
+so it is never sent to any server. The receiver sees the list and chooses to add it. Notes are optional, progress is never shared.
+Imported and shared text is checked and cleaned before use (length limits, allowed characters, size limit on decompression).
 
 ## Offline mode
 

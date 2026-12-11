@@ -11,6 +11,7 @@ const $ = (selector) => document.querySelector(selector);
 const themeSelect = $("#theme-select");
 const goalSelect = $("#goal-select");
 const autoplayInput = $("#autoplay-input");
+const translationSelect = $("#translation-select");
 const exportBtn = $("#export-btn");
 const importInput = $("#import-input");
 const resetBtn = $("#reset-btn");
@@ -28,6 +29,7 @@ function loadControls() {
   themeSelect.value = settings.theme;
   goalSelect.value = String(settings.dailyGoal);
   autoplayInput.checked = settings.autoplayAudio;
+  translationSelect.value = ["off", "fr", "sw"].includes(settings.translationLang) ? settings.translationLang : "off";
 }
 
 function updateStorageInfo() {
@@ -48,6 +50,7 @@ themeSelect.addEventListener("change", () => {
 });
 goalSelect.addEventListener("change", () => saveAndConfirm({ dailyGoal: Number(goalSelect.value) }));
 autoplayInput.addEventListener("change", () => saveAndConfirm({ autoplayAudio: autoplayInput.checked }));
+translationSelect.addEventListener("change", () => saveAndConfirm({ translationLang: translationSelect.value }));
 
 // ---------- export ----------
 function downloadJSON(object, filename) {
