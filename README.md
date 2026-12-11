@@ -4,8 +4,9 @@ WordNest is a web app that helps English learners **discover, save, practice and
 It uses real dictionary data (definitions, pronunciation, examples), a personal word bank, flashcards,
 quizzes and spaced repetition. There is no account: everything is saved in the browser.
 
-**Live site:** `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/`  ← replace after deployment
-**Course:** WDD 330 – Final Project · **Author:** José Okitandende Okungu
+**Live site:** https://english-wordnest.netlify.app/ 
+**Course:** WDD 330 – Final Project 
+**Author:** José Okitandende Okungu
 
 ## Features
 
@@ -77,24 +78,6 @@ ES modules and `fetch()` do not work when you double-click a file. Use a local s
 2. In a terminal inside the folder: `python3 -m http.server 8000` and open `http://localhost:8000`.
 
 Offline mode is switched off on `localhost` so that it does not hide your changes. To test it there, open `http://localhost:8000/index.html?sw`.
-
-## Deploy to GitHub Pages
-
-1. Create an empty repository on GitHub (for example `wordnest`).
-2. In the project folder, first refresh the offline file list, then publish:
-   ```
-   node tools/update-sw.mjs
-   git init
-   git add .
-   git commit -m "WordNest final project"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/wordnest.git
-   git push -u origin main
-   ```
-3. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
-4. Wait one or two minutes, then open `https://YOUR-USERNAME.github.io/wordnest/`.
-
-All paths in the project are relative, so the site works from a sub-folder like `/wordnest/`.
 
 ## Accessibility
 
