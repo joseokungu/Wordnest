@@ -5,6 +5,7 @@ import { computeStreaks } from "./stats.js";
 import { initWordOfTheDay } from "./daily.js";
 import { initAutocomplete } from "./search.js";
 import { initTheme } from "./theme.js";
+import { initPWA } from "./pwa.js";
 
 function initSearchForm() {
   const form = document.querySelector("#search-form");
@@ -40,3 +41,4 @@ initSearchForm();
 initAutocomplete();
 initHomeStats();
 initWordOfTheDay();
+initPWA();

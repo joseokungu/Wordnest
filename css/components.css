@@ -52,3 +52,11 @@
   text-decoration: none; color: var(--color-muted); font-weight: 600;
 }
 .subnav a[aria-current="page"] { background: var(--color-primary-strong); border-color: var(--color-primary-strong); color: #fff; }
+
+/* Offline / update notices */
+#app-notices:empty { display: none; }
+.app-notice {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1);
+  margin: 0 0 var(--space-2); padding: var(--space-1) var(--space-2);
+  background: var(--color-surface); border: 2px solid var(--color-accent); border-radius: var(--radius-card);
+}

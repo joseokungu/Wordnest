@@ -4,7 +4,7 @@ WordNest is a web app that helps English learners **discover, save, practice and
 It uses real dictionary data (definitions, pronunciation, examples), a personal word bank, flashcards,
 quizzes and spaced repetition. There is no account: everything is saved in the browser.
 
-**Live site:** https://english-wordnest.netlify.app  
+**Live site:** english-wordnest.netlify.app
 **Course:** WDD 330 – Final Project · **Author:** José Okitandende Okungu
 
 ## Features
@@ -21,6 +21,7 @@ quizzes and spaced repetition. There is no account: everything is saved in the b
 | 8 | Word of the Day | `js/daily.js` |
 | 9 | Progress: streak, 7-day chart, badges, quiz history | `progress.html` |
 | 10 | Settings: theme, daily goal, backup/restore, reset | `settings.html` |
+| 11 | Offline mode: works without internet after the first visit | `sw.js`, `js/pwa.js` |
 
 ## External data sources (no API key needed)
 
@@ -45,14 +46,15 @@ Users can export all of this to a JSON file and restore it from **Settings**.
 
 ```
 index.html  word.html  wordbank.html  flashcards.html  quiz.html  progress.html  settings.html
-manifest.json
+manifest.json  sw.js
 css/   variables · base · layout · components · word · wordbank · flashcards · quiz · progress · settings
 js/    main · theme · storage · api · search · word · wordbank · filters · categories
        flashcards · questions · quiz · srs · daily · stats · achievements · progress
-       settings · backup · audio · utils
+       settings · backup · audio · pwa · utils
 data/  categories.json · starter-words.json · achievements.json
 images/ logo.svg · icon-192.png · icon-512.png · icon-maskable-512.png
 docs/  TESTING.md
+tools/ update-sw.mjs
 ```
 
 JavaScript is written as ES modules. Modules that only calculate (`srs.js`, `stats.js`, `filters.js`,
@@ -65,6 +67,8 @@ ES modules and `fetch()` do not work when you double-click a file. Use a local s
 1. Open the folder in VS Code and install the **Live Server** extension, then click **Go Live**; or
 2. In a terminal inside the folder: `python3 -m http.server 8000` and open `http://localhost:8000`.
 
+Offline mode is switched off on `localhost` so that it does not hide your changes. To test it there, open `http://localhost:8000/index.html?sw`.
+
 ## Accessibility
 
 - Semantic HTML (header, nav, main), one `h1` per page, "Skip to main content" link.
@@ -75,13 +79,20 @@ ES modules and `fetch()` do not work when you double-click a file. Use a local s
 
 ## Known limits
 
-- Needs an internet connection for new words (the dictionary API). Saved words and study modes work from stored data, but the pages themselves are not cached for offline use yet.
+- Searching a **new** word needs internet. Words searched before (last 50), saved words, flashcards, quizzes, progress and settings work offline.
 - Data lives in one browser. Use Export/Import to move it to another device.
 - Dictionary data is English only. Some words have no audio or no example sentence.
 
+## Offline mode
+
+A service worker (`sw.js`) saves all app files in the browser on the first visit. After that WordNest opens
+and works without internet, and the app shows a message when it is offline. When you publish a new version,
+run `node tools/update-sw.mjs` first: it lists the files and changes the cache version. Visitors then see
+"A new version of WordNest is ready" and can reload.
+
 ## Ideas for later
 
-Offline mode with a service worker, translation notes in French and Swahili, importing word lists from CSV, sharing a word list by link.
+Translation notes in French and Swahili, importing word lists from CSV, sharing a word list by link.
 
 ## Credits
 

@@ -2,6 +2,8 @@
 // Docs: https://dictionaryapi.dev/
 // Example URL: https://api.dictionaryapi.dev/api/v2/entries/en/hello
 
+import { getCachedEntry, cacheEntry } from "./storage.js";
+
 const DICTIONARY_URL = "https://api.dictionaryapi.dev/api/v2/entries/en/";
 
 /**
@@ -24,13 +26,24 @@ const DICTIONARY_URL = "https://api.dictionaryapi.dev/api/v2/entries/en/";
  */
 export async function fetchDefinition(word) {
   const url = DICTIONARY_URL + encodeURIComponent(word.toLowerCase());
-  const response = await fetch(url);
+
+  let response;
+  try {
+    response = await fetch(url);
+  } catch (error) {
+    // no connection: use the saved copy of a word searched before, if we have one
+    const cached = getCachedEntry(word);
+    if (cached) return { ...cached, offline: true };
+    throw error;
+  }
 
   if (response.status === 404) return null; // word not found
   if (!response.ok) throw new Error("Server error: " + response.status);
 
   const data = await response.json(); // the API returns an array
-  return normalizeEntry(data[0]);
+  const entry = normalizeEntry(data[0]);
+  cacheEntry(word, entry);
+  return entry;
 }
 
 /**

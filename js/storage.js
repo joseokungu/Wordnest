@@ -189,3 +189,34 @@ export function getStorageSize() {
     return total + (value ? new Blob([value]).size : 0);
   }, 0);
 }
+
+// ---- Dictionary cache (Step 12): last searched words, for offline lookups ----
+const CACHE_KEY = "wordnest_cache";
+const CACHE_LIMIT = 50;
+
+export function getCachedEntry(word) {
+  try {
+    const cache = JSON.parse(localStorage.getItem(CACHE_KEY)) || {};
+    return cache[word.toLowerCase()]?.entry || null;
+  } catch {
+    return null;
+  }
+}
+
+export function cacheEntry(word, entry) {
+  try {
+    const cache = JSON.parse(localStorage.getItem(CACHE_KEY)) || {};
+    cache[word.toLowerCase()] = { entry, time: Date.now() };
+
+    const keys = Object.keys(cache);
+    if (keys.length > CACHE_LIMIT) {
+      keys
+        .sort((a, b) => cache[a].time - cache[b].time) // oldest first
+        .slice(0, keys.length - CACHE_LIMIT)
+        .forEach((key) => delete cache[key]);
+    }
+    localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+  } catch (error) {
+    console.warn("Could not cache the word:", error);
+  }
+}

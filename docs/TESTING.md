@@ -32,6 +32,16 @@ Device / browser: ______________________   Date: ______________
 - [ ] Export backup → delete all data → import backup: everything is back
 - [ ] Importing a wrong file shows an error and changes nothing
 
+## Offline mode (test on the live https site, or localhost with `?sw`)
+- [ ] Open the site once with internet, then reload once
+- [ ] DevTools → Application → Service Workers: `sw.js` is "activated"
+- [ ] Turn on airplane mode (or DevTools → Network → Offline) and reload: the app opens
+- [ ] The "You are offline" message appears; saved words, flashcards, quiz and progress work
+- [ ] Search a word you searched before: you see it with "saved copy" message
+- [ ] Search a brand-new word offline: a friendly error, no crash
+- [ ] Back online: the offline message disappears
+- [ ] After a new deploy: "A new version is ready" appears and "Reload now" works
+
 ## Layout and accessibility
 - [ ] 360 px wide (small phone): no sideways scrolling, bottom navigation visible
 - [ ] 768 px and 1280 px: sidebar appears on wide screens

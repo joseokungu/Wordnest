@@ -110,7 +110,7 @@ async function init() {
       showDidYouMean(word);
       return;
     }
-    showStatus("");
+    showStatus(entry.offline ? "You are offline. This is a saved copy from your last search." : "");
     renderWord(entry);
     document.title = `${entry.word} – WordNest`;
   } catch (error) {
