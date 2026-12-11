@@ -5,7 +5,9 @@ It uses real dictionary data (definitions, pronunciation, examples), a personal 
 quizzes and spaced repetition. There is no account: everything is saved in the browser.
 
 **Live site:** https://english-wordnest.netlify.app/ 
+
 **Course:** WDD 330 – Final Project 
+
 **Author:** José Okitandende Okungu
 
 ## Features
